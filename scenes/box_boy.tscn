@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://stjumrxckihb"]
+
+[ext_resource type="Script" uid="uid://btf1jyinthv74" path="res://scripts/box_boy.gd" id="1_85wv2"]
+[ext_resource type="Texture2D" uid="uid://d4lqr1kbgo74o" path="res://assets/player/Box-boy.png" id="1_fvecj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85wv2"]
+atlas = ExtResource("1_fvecj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ssrox"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85wv2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
+size = Vector2(14, 22)
+
+[node name="BoxBoy" type="CharacterBody2D" unique_id=449843534]
+script = ExtResource("1_85wv2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1356173833]
+sprite_frames = SubResource("SpriteFrames_ssrox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558015984]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_dcw87")
