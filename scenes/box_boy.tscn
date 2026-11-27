@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://stjumrxckihb"]
 
-[ext_resource type="Script" uid="uid://btf1jyinthv74" path="res://scripts/box_boy.gd" id="1_85wv2"]
+[ext_resource type="Script" uid="uid://btf1jyinthv74" path="res://scripts/player_scripts/box_boy.gd" id="1_85wv2"]
 [ext_resource type="Texture2D" uid="uid://d4lqr1kbgo74o" path="res://assets/player/Box-boy.png" id="1_fvecj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_85wv2"]
