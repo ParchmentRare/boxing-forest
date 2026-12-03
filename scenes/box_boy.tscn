@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="5_nmg7p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
-size = Vector2(6, 18)
+size = Vector2(52, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
 size = Vector2(12, 18)
@@ -34,7 +34,7 @@ size = Vector2(14, 22)
 [node name="BoxBoy" type="CharacterBody2D" unique_id=449843534]
 script = ExtResource("1_85wv2")
 
-[node name="Combat" type="Node" parent="." unique_id=587047854]
+[node name="Combat" type="Node2D" parent="." unique_id=1363399669]
 
 [node name="Stats" type="Node" parent="Combat" unique_id=1176318976]
 script = ExtResource("3_janmx")
@@ -45,11 +45,12 @@ script = ExtResource("5_in87m")
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="Combat" unique_id=1594260097]
+monitoring = false
 script = ExtResource("4_in87m")
 metadata/_custom_type_script = "uid://djsxd58kerteg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitbox" unique_id=2021032229]
-position = Vector2(21, 1)
+position = Vector2(37, 1)
 shape = SubResource("RectangleShape2D_ssrox")
 debug_color = Color(0.9939143, 0, 0.23738575, 0.41960785)
 

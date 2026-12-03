@@ -9,5 +9,5 @@ func _ready() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area is Hurtbox:
 		area.take_hit(damage)
-		print(str(damage) + "dealt")
+		print(damage, " dealt")
 	
