@@ -2,9 +2,10 @@ extends CharacterBody2D
 
 @export var stats: Stats
 
+@onready var sprite: AnimatedSprite2D =  $AnimatedSprite2D
 @onready var hitbox: Hitbox = $Combat/Hitbox
 
-const SPEED = 300.0
+const SPEED = 100
 
 var is_attacking := false
 var attack_active_time := 0.15
@@ -20,8 +21,22 @@ func _physics_process(_delta: float) -> void:
 		velocity = direction * SPEED
 	else:
 		velocity = Vector2.ZERO
-
+	
+	animate(direction)
 	move_and_slide()
+	
+func animate(direction: Vector2) -> void:
+	if direction.x != 0:
+		sprite.flip_h = false
+		if direction.x > 0:
+			sprite.flip_h = true
+		sprite.play("side_walk")
+	if direction.y > 0:
+		sprite.play("down_walk")
+	if direction.y < 0:
+		sprite.play("up_walk")
+	if direction == Vector2.ZERO:
+		sprite.pause()
 	
 func attack() -> void:
 	is_attacking = true

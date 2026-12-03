@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://jn2evy8od3jp"]
+
+[ext_resource type="Texture2D" uid="uid://knusrgabx5hm" path="res://icon.svg" id="1_5uy6h"]
+[ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="2_c4w8v"]
+[ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="3_xwavj"]
+[ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_nenq2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
+size = Vector2(118, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
+size = Vector2(112, 110)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=198771130]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574202590]
+texture = ExtResource("1_5uy6h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=280932344]
+shape = SubResource("RectangleShape2D_ssrox")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=321283068]
+script = ExtResource("2_c4w8v")
+metadata/_custom_type_script = "uid://h4p824w7k1pf"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=212486125]
+script = ExtResource("3_xwavj")
+metadata/_custom_type_script = "uid://djsxd58kerteg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1837427290]
+shape = SubResource("RectangleShape2D_jitfd")
+debug_color = Color(0.9955109, 0, 0.21196339, 0.41960785)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1723160469]
+script = ExtResource("4_nenq2")
+metadata/_custom_type_script = "uid://bkh176pcg3ein"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=438297821]
+shape = SubResource("RectangleShape2D_dcw87")
+debug_color = Color(0, 0.6513631, 0.04072488, 0.41960785)
