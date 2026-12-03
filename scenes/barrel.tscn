@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dudsaobfyxmh3"]
+
+[ext_resource type="Texture2D" uid="uid://dcumv46qf88vu" path="res://assets/enemies/Barrel Sprite.png" id="1_q36op"]
+[ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="2_ptqd7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
+size = Vector2(10, 14)
+
+[node name="Barrel" type="StaticBody2D" unique_id=1040650054]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=201817681]
+texture = ExtResource("1_q36op")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=103448493]
+shape = SubResource("RectangleShape2D_ssrox")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1159066978]
+script = ExtResource("2_ptqd7")
+metadata/_custom_type_script = "uid://bkh176pcg3ein"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1957968922]
+shape = SubResource("RectangleShape2D_dcw87")
+debug_color = Color(0.19712812, 0.6416592, 0, 0.41960785)

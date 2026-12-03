@@ -1,9 +1,8 @@
 extends CharacterBody2D
 
+@export var stats: Stats
 
 const SPEED = 300.0
-
-
 
 func _physics_process(_delta: float) -> void:
 	# Handle jump. Change to rolling or side stepping
