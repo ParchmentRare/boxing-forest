@@ -7,6 +7,7 @@ extends Weapon
 @export var projectile_color := Color(1.0, 0.82, 0.35)
 @export var projectile_speed: float = 260.0
 @export var projectile_damage: int = 10
+@export var burns_targets: bool = false
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var muzzle: Node2D = $Muzzle
@@ -33,6 +34,7 @@ func attack(direction: Vector2, damage_bonus: int = 0) -> void:
 		proj.damage = projectile_damage + damage_bonus
 		proj.speed = projectile_speed
 		proj.orb_color = projectile_color
+		proj.burns_targets = burns_targets
 		proj.source = _find_actor(self)
 
 		# Add to the loaded scene so the projectile lives in world space,

@@ -6,6 +6,11 @@
 [ext_resource type="Script" uid="uid://dh3hyjt0ckc1r" path="res://scripts/camera_2d.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bcuv4t44qr1rq" path="res://scenes/slime.tscn" id="6_slimes"]
 [ext_resource type="PackedScene" path="res://scenes/fire_pill.tscn" id="7_fire_pill"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tree_1.tscn" id="8_tree_1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tree_2.tscn" id="9_tree_2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tree_3_0.tscn" id="10_tree_3a"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tree_3_1.tscn" id="11_tree_3b"]
+[ext_resource type="PackedScene" path="res://scenes/objects/tree_4.tscn" id="12_tree_4"]
 
 [node name="Main" type="Node2D" unique_id=2103763754]
 y_sort_enabled = true
@@ -30,6 +35,36 @@ position = Vector2(460, -260)
 
 [node name="Slime5" parent="." unique_id=1453777232 instance=ExtResource("6_slimes")]
 position = Vector2(150, -280)
+
+[node name="Tree1" parent="." unique_id=198224762 instance=ExtResource("8_tree_1")]
+position = Vector2(72, -96)
+
+[node name="Tree3" parent="." unique_id=37690952 instance=ExtResource("8_tree_1")]
+position = Vector2(568, -497)
+
+[node name="Tree7" parent="." unique_id=1580819769 instance=ExtResource("8_tree_1")]
+position = Vector2(567, -528)
+
+[node name="Tree5" parent="." unique_id=1780638462 instance=ExtResource("8_tree_1")]
+position = Vector2(7, -497)
+
+[node name="Tree6" parent="." unique_id=1768383208 instance=ExtResource("8_tree_1")]
+position = Vector2(7, -525)
+
+[node name="Tree2" parent="." unique_id=448882957 instance=ExtResource("9_tree_2")]
+position = Vector2(315, -72)
+
+[node name="Tree3a" parent="." unique_id=1606857810 instance=ExtResource("10_tree_3a")]
+position = Vector2(510, -105)
+
+[node name="Tree3b" parent="." unique_id=232631065 instance=ExtResource("11_tree_3b")]
+position = Vector2(80, -285)
+
+[node name="Tree4" parent="." unique_id=1614974417 instance=ExtResource("12_tree_4")]
+position = Vector2(472, -278)
+
+[node name="Tree1Lower" parent="." unique_id=984461988 instance=ExtResource("8_tree_1")]
+position = Vector2(365, 104)
 
 [node name="FirePill" parent="." unique_id=100994467 instance=ExtResource("7_fire_pill")]
 position = Vector2(300, -812)

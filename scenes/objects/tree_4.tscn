@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/burnable_tree.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/objects/Tree 4.png" id="2_texture"]
+
+[node name="Tree4" instance=ExtResource("1_base")]
+texture = ExtResource("2_texture")

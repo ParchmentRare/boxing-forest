@@ -119,7 +119,7 @@ func become_fire_spirit() -> void:
 func _shoot_at(target: CharacterBody2D) -> void:
 	var projectile: Projectile = PROJECTILE_SCENE.instantiate()
 	projectile.direction = global_position.direction_to(target.global_position)
-	projectile.damage = 5
+	projectile.damage = 1
 	projectile.speed = 145.0
 	projectile.lifetime = 3.0
 	projectile.orb_color = Color(0.2, 0.75, 1.0)

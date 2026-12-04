@@ -10,6 +10,7 @@ var direction: Vector2 = Vector2.RIGHT
 var damage: int = 10
 var knockback_force: float = 180.0
 var source: Node
+var burns_targets := false
 
 
 func _ready() -> void:
@@ -37,6 +38,12 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 
 	area.take_hit(damage)
+	if burns_targets:
+		var burn_target: Node = area
+		while burn_target != null and not burn_target.has_method("burn"):
+			burn_target = burn_target.get_parent()
+		if burn_target != null:
+			burn_target.burn()
 	var target := _find_actor(area) as CharacterBody2D
 	if target != null and target.has_method("apply_knockback"):
 		var direction_from_source := direction

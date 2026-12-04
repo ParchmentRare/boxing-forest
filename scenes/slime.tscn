@@ -45,7 +45,7 @@ debug_color = Color(0, 0.6513631, 0.04072488, 0.41960785)
 
 [node name="Hitbox" type="Area2D" parent="."]
 script = ExtResource("5_hitbox")
-damage = 5
+damage = 1
 target_group = &"player"
 metadata/_custom_type_script = "uid://djsxd58kerteg"
 

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="5_in87m"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="5_nmg7p"]
 [ext_resource type="Texture2D" uid="uid://craex0jnaavm" path="res://assets/player/forestperson.png" id="6_nmg7p"]
+[ext_resource type="Script" path="res://scripts/heart_hud.gd" id="7_hearts"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
 size = Vector2(12, 18)
@@ -116,7 +117,7 @@ metadata/_custom_type_script = "uid://cd5m4c51jnho2"
 
 [node name="HealthComponent" type="Node" parent="Combat" unique_id=1976610980]
 script = ExtResource("5_in87m")
-max_health = 30
+max_health = 8
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hurtbox" type="Area2D" parent="Combat" unique_id=1734576326 node_paths=PackedStringArray("health")]
@@ -143,3 +144,9 @@ position = Vector2(0, -16)
 light_mask = 33
 position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_dcw87")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HeartHud" type="HBoxContainer" parent="UI"]
+position = Vector2(12, 12)
+script = ExtResource("7_hearts")

@@ -7,6 +7,7 @@ script = ExtResource("1_ranged")
 projectile_damage = 10
 projectile_speed = 260.0
 projectile_color = Color(1, 0.22, 0.035, 1)
+burns_targets = true
 
 [node name="Visual" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(-4, -8, 3, -4, 8, 0, 3, 4, -4, 8, -1, 0)

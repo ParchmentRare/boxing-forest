@@ -37,6 +37,7 @@ metadata/_custom_type_script = "uid://h4p824w7k1pf"
 [node name="Hitbox" type="Area2D" parent="." unique_id=212486125]
 light_mask = 16
 visibility_layer = 8
+damage = 1
 script = ExtResource("3_xwavj")
 metadata/_custom_type_script = "uid://djsxd58kerteg"
 
