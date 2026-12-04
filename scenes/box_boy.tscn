@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="5_in87m"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="5_nmg7p"]
 [ext_resource type="Texture2D" uid="uid://craex0jnaavm" path="res://assets/player/forestperson.png" id="6_nmg7p"]
-[ext_resource type="Script" path="res://scripts/heart_hud.gd" id="7_hearts"]
+[ext_resource type="Script" uid="uid://bk1n7v2wvsrqu" path="res://scripts/heart_hud.gd" id="7_hearts"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
 size = Vector2(12, 18)
@@ -80,7 +80,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"side_walk",
-"speed": 5.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -97,7 +97,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"up_walk",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
@@ -133,9 +133,9 @@ shape = SubResource("RectangleShape2D_jitfd")
 debug_color = Color(0.27743214, 0.6320554, 0, 0.41960785)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1356173833]
-offset = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_fry2o")
 animation = &"down_walk"
+offset = Vector2(0, -16)
 
 [node name="WeaponPivot" type="Node2D" parent="." unique_id=1712448653]
 position = Vector2(0, -16)
@@ -145,8 +145,11 @@ light_mask = 33
 position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_dcw87")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1448352716]
 
-[node name="HeartHud" type="HBoxContainer" parent="UI"]
-position = Vector2(12, 12)
+[node name="HeartHud" type="HBoxContainer" parent="UI" unique_id=2100734099]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 12.0
+offset_bottom = 12.0
 script = ExtResource("7_hearts")
