@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bcuv4t44qr1rq"]
+
+[ext_resource type="Script" uid="uid://c4c1awkg6qj8d" path="res://scripts/slime.gd" id="1_slime"]
+[ext_resource type="Texture2D" uid="uid://bcaeydis1jp8k" path="res://assets/enemies/slime.png" id="2_texture"]
+[ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="5_hitbox"]
+[ext_resource type="Script" uid="uid://cd5m4c51jnho2" path="res://scripts/stats.gd" id="6_stats"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(18, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(28, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_contact"]
+size = Vector2(28, 16)
+
+[node name="Slime" type="CharacterBody2D" node_paths=PackedStringArray("stats")]
+script = ExtResource("1_slime")
+stats = NodePath("Stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(0, -16)
+texture = ExtResource("2_texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 40
+metadata/_custom_type_script = "uid://h4p824w7k1pf"
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+script = ExtResource("4_hurtbox")
+health = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://bkh176pcg3ein"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_hurt")
+debug_color = Color(0, 0.6513631, 0.04072488, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="."]
+script = ExtResource("5_hitbox")
+damage = 5
+target_group = &"player"
+metadata/_custom_type_script = "uid://djsxd58kerteg"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_contact")
+debug_color = Color(0.9955109, 0, 0.21196339, 0.41960785)
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("6_stats")
+base_speed = 35
+metadata/_custom_type_script = "uid://cd5m4c51jnho2"

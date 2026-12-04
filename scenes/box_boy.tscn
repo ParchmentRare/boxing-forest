@@ -2,13 +2,9 @@
 
 [ext_resource type="Script" uid="uid://btf1jyinthv74" path="res://scripts/player_scripts/box_boy.gd" id="1_85wv2"]
 [ext_resource type="Script" uid="uid://cd5m4c51jnho2" path="res://scripts/stats.gd" id="3_janmx"]
-[ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="4_in87m"]
 [ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="5_in87m"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="5_nmg7p"]
 [ext_resource type="Texture2D" uid="uid://craex0jnaavm" path="res://assets/player/forestperson.png" id="6_nmg7p"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
-size = Vector2(6, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
 size = Vector2(12, 18)
@@ -104,13 +100,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
-size = Vector2(14, 22)
+size = Vector2(14, 20)
 
 [node name="BoxBoy" type="CharacterBody2D" unique_id=449843534 node_paths=PackedStringArray("stats")]
 script = ExtResource("1_85wv2")
 stats = NodePath("Combat/Stats")
 
 [node name="Combat" type="Node2D" parent="." unique_id=1363399669]
+position = Vector2(0, -16)
 
 [node name="Stats" type="Node" parent="Combat" unique_id=1176318976]
 script = ExtResource("3_janmx")
@@ -119,19 +116,8 @@ metadata/_custom_type_script = "uid://cd5m4c51jnho2"
 
 [node name="HealthComponent" type="Node" parent="Combat" unique_id=1976610980]
 script = ExtResource("5_in87m")
+max_health = 30
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
-
-[node name="Hitbox" type="Area2D" parent="Combat" unique_id=1594260097]
-light_mask = 8
-visibility_layer = 4
-monitoring = false
-script = ExtResource("4_in87m")
-metadata/_custom_type_script = "uid://djsxd58kerteg"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitbox" unique_id=2021032229]
-position = Vector2(40, 0)
-shape = SubResource("RectangleShape2D_ssrox")
-debug_color = Color(0.9939143, 0, 0.23738575, 0.41960785)
 
 [node name="Hurtbox" type="Area2D" parent="Combat" unique_id=1734576326 node_paths=PackedStringArray("health")]
 light_mask = 2
@@ -146,10 +132,14 @@ shape = SubResource("RectangleShape2D_jitfd")
 debug_color = Color(0.27743214, 0.6320554, 0, 0.41960785)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1356173833]
+offset = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_fry2o")
 animation = &"down_walk"
 
+[node name="WeaponPivot" type="Node2D" parent="." unique_id=1712448653]
+position = Vector2(0, -16)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558015984]
 light_mask = 33
-position = Vector2(0, 2)
+position = Vector2(0, -15)
 shape = SubResource("RectangleShape2D_dcw87")

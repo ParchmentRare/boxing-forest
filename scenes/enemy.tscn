@@ -31,6 +31,7 @@ shape = SubResource("RectangleShape2D_ssrox")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=321283068]
 script = ExtResource("2_c4w8v")
+max_health = 20
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=212486125]
@@ -43,10 +44,11 @@ metadata/_custom_type_script = "uid://djsxd58kerteg"
 shape = SubResource("RectangleShape2D_jitfd")
 debug_color = Color(0.9955109, 0, 0.21196339, 0.41960785)
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1723160469]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1723160469 node_paths=PackedStringArray("health")]
 light_mask = 4
 visibility_layer = 0
 script = ExtResource("4_nenq2")
+health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bkh176pcg3ein"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=438297821]

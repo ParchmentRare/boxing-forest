@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/ranged_weapon.gd" id="1_ranged"]
+
+[node name="Fireball" type="Node2D"]
+script = ExtResource("1_ranged")
+projectile_damage = 10
+projectile_speed = 260.0
+projectile_color = Color(1, 0.22, 0.035, 1)
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-4, -8, 3, -4, 8, 0, 3, 4, -4, 8, -1, 0)
+color = Color(1, 0.28, 0.04, 1)
+
+[node name="Muzzle" type="Node2D" parent="."]
+position = Vector2(10, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
