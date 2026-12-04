@@ -120,6 +120,8 @@ script = ExtResource("5_in87m")
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="Combat" unique_id=1594260097]
+light_mask = 8
+visibility_layer = 4
 monitoring = false
 script = ExtResource("4_in87m")
 metadata/_custom_type_script = "uid://djsxd58kerteg"
@@ -130,6 +132,8 @@ shape = SubResource("RectangleShape2D_ssrox")
 debug_color = Color(0.9939143, 0, 0.23738575, 0.41960785)
 
 [node name="Hurtbox" type="Area2D" parent="Combat" unique_id=1734576326 node_paths=PackedStringArray("health")]
+light_mask = 2
+visibility_layer = 16
 script = ExtResource("5_nmg7p")
 health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bkh176pcg3ein"
@@ -144,5 +148,6 @@ sprite_frames = SubResource("SpriteFrames_fry2o")
 animation = &"down_walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558015984]
+light_mask = 33
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_dcw87")

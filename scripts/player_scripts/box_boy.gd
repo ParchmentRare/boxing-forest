@@ -11,6 +11,9 @@ var is_attacking := false
 var attack_active_time := 0.15
 var attack_cooldown := 0.35
 
+func _ready() -> void:
+	add_to_group("player")
+
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
 		print("attack pressed")

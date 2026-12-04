@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jn2evy8od3jp"]
 
 [ext_resource type="Texture2D" uid="uid://knusrgabx5hm" path="res://icon.svg" id="1_5uy6h"]
+[ext_resource type="Script" uid="uid://d1neclkfy2tat" path="res://scripts/enemy.gd" id="1_c4w8v"]
 [ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="2_c4w8v"]
 [ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="3_xwavj"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_nenq2"]
@@ -14,7 +15,11 @@ size = Vector2(118, 114)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
 size = Vector2(112, 110)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dbe77"]
+radius = 659.5127
+
 [node name="Enemy" type="CharacterBody2D" unique_id=198771130]
+script = ExtResource("1_c4w8v")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574202590]
 texture = ExtResource("1_5uy6h")
@@ -27,6 +32,8 @@ script = ExtResource("2_c4w8v")
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=212486125]
+light_mask = 16
+visibility_layer = 8
 script = ExtResource("3_xwavj")
 metadata/_custom_type_script = "uid://djsxd58kerteg"
 
@@ -35,9 +42,20 @@ shape = SubResource("RectangleShape2D_jitfd")
 debug_color = Color(0.9955109, 0, 0.21196339, 0.41960785)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1723160469]
+light_mask = 4
+visibility_layer = 0
 script = ExtResource("4_nenq2")
 metadata/_custom_type_script = "uid://bkh176pcg3ein"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=438297821]
 shape = SubResource("RectangleShape2D_dcw87")
 debug_color = Color(0, 0.6513631, 0.04072488, 0.41960785)
+
+[node name="DetectRadius" type="Area2D" parent="." unique_id=745839705]
+light_mask = 0
+
+[node name="DetectRadius" type="CollisionShape2D" parent="DetectRadius" unique_id=621001247]
+light_mask = 0
+shape = SubResource("CircleShape2D_dbe77")
+
+[connection signal="body_entered" from="DetectRadius" to="." method="_on_detect_radius_body_entered"]
