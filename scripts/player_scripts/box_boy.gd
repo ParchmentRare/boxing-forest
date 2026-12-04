@@ -5,14 +5,15 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D =  $AnimatedSprite2D
 @onready var hitbox: Hitbox = $Combat/Hitbox
 
-const SPEED = 100
-
 var is_attacking := false
 var attack_active_time := 0.15
 var attack_cooldown := 0.35
+var speed := 0
+
 
 func _ready() -> void:
 	add_to_group("player")
+	speed = stats.cur_speed
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attack"):
@@ -21,7 +22,7 @@ func _physics_process(_delta: float) -> void:
 		
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if direction:
-		velocity = direction * SPEED
+		velocity = direction * speed
 	else:
 		velocity = Vector2.ZERO
 	

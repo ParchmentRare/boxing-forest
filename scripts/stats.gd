@@ -21,9 +21,6 @@ var cur_attack_rate: int = 10
 
 
 var health: int = 0
-
-func _init() -> void:
-	init_stats.call_deferred()
 	
 # Public Functions
 func increase_stats(stat_type: StatType, value: int) -> void:
@@ -48,7 +45,7 @@ func decrease_stats(stat_type: StatType, value: int) -> void:
 		StatType.SPEED:
 			cur_speed -= value
 	
-func init_stats() -> void:
+func _ready() -> void:
 	# calculate current stats first
 	cur_attack = base_attack
 	cur_speed = base_speed

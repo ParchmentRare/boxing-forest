@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="2_c4w8v"]
 [ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="3_xwavj"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_nenq2"]
+[ext_resource type="Script" uid="uid://cd5m4c51jnho2" path="res://scripts/stats.gd" id="6_xwavj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
 size = Vector2(100, 100)
@@ -18,8 +19,9 @@ size = Vector2(112, 110)
 [sub_resource type="CircleShape2D" id="CircleShape2D_dbe77"]
 radius = 659.5127
 
-[node name="Enemy" type="CharacterBody2D" unique_id=198771130]
+[node name="Enemy" type="CharacterBody2D" unique_id=198771130 node_paths=PackedStringArray("stats")]
 script = ExtResource("1_c4w8v")
+stats = NodePath("Stats")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1574202590]
 texture = ExtResource("1_5uy6h")
@@ -57,5 +59,10 @@ light_mask = 0
 [node name="DetectRadius" type="CollisionShape2D" parent="DetectRadius" unique_id=621001247]
 light_mask = 0
 shape = SubResource("CircleShape2D_dbe77")
+
+[node name="Stats" type="Node" parent="." unique_id=1866508747]
+script = ExtResource("6_xwavj")
+base_speed = 90
+metadata/_custom_type_script = "uid://cd5m4c51jnho2"
 
 [connection signal="body_entered" from="DetectRadius" to="." method="_on_detect_radius_body_entered"]
