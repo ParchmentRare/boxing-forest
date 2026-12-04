@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://craex0jnaavm" path="res://assets/player/forestperson.png" id="6_nmg7p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
-size = Vector2(52, 18)
+size = Vector2(6, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
 size = Vector2(12, 18)
@@ -129,7 +129,7 @@ script = ExtResource("4_in87m")
 metadata/_custom_type_script = "uid://djsxd58kerteg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Combat/Hitbox" unique_id=2021032229]
-position = Vector2(37, 1)
+position = Vector2(40, 0)
 shape = SubResource("RectangleShape2D_ssrox")
 debug_color = Color(0.9939143, 0, 0.23738575, 0.41960785)
 
