@@ -1758,7 +1758,6 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_4xfga")
 
 [node name="Map" type="Node2D" unique_id=1847760132]
-position = Vector2(286, 161)
 
 [node name="TileMapBottom" type="TileMapLayer" parent="." unique_id=1452229293]
 position = Vector2(50, 47)

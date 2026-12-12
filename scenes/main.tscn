@@ -9,6 +9,7 @@
 [node name="Main" type="Node2D" unique_id=2103763754]
 
 [node name="Map" parent="." unique_id=1847760132 instance=ExtResource("4_jyhfs")]
+position = Vector2(-172, -111)
 
 [node name="Enemy" parent="." unique_id=198771130 instance=ExtResource("3_sugp2")]
 position = Vector2(729, 201)
@@ -22,6 +23,6 @@ position = Vector2(-172, -111)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=468894894 node_paths=PackedStringArray("player")]
 anchor_mode = 0
-zoom = Vector2(2, 2)
+zoom = Vector2(2.5, 2.5)
 script = ExtResource("5_tbgi4")
 player = NodePath("../BoxBoy")
