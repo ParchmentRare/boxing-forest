@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bwvr2jokt835a"]
+
+[ext_resource type="Texture2D" uid="uid://cmd1s8mcirplk" path="res://assets/tilesets/Trees & Bushes/Trees/Tree_02.png" id="1_uwiae"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwiae"]
+size = Vector2(26, 39)
+
+[node name="Tree1" type="CharacterBody2D" unique_id=211293688]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1867014278]
+position = Vector2(6, -46)
+texture = ExtResource("1_uwiae")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1385655681]
+y_sort_enabled = true
+position = Vector2(1, -8.5)
+shape = SubResource("RectangleShape2D_uwiae")

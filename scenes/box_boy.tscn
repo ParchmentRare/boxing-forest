@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cni2a7tsjklrf" path="res://assets/player/attack.png" id="5_vhned"]
 [ext_resource type="Texture2D" uid="uid://dgk03v43tu1ds" path="res://assets/player/16x16 Walk.png" id="6_nmg7p"]
 [ext_resource type="Texture2D" uid="uid://c3jokarjseitn" path="res://assets/player/16x16 Punch.png" id="7_6atdq"]
-[ext_resource type="Shader" uid="uid://caaadmsqlhgd3" path="res://scenes/box_boy.gdshader" id="7_02738"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
 size = Vector2(7, 18)
@@ -65,9 +64,6 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jitfd"]
 size = Vector2(8, 12)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5k5m7"]
-shader = ExtResource("7_02738")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nmg7p"]
 atlas = ExtResource("6_nmg7p")
@@ -476,6 +472,7 @@ animations = [{
 size = Vector2(8, 10)
 
 [node name="BoxBoy" type="CharacterBody2D" unique_id=449843534 node_paths=PackedStringArray("stats")]
+y_sort_enabled = true
 script = ExtResource("1_85wv2")
 stats = NodePath("Combat/Stats")
 
@@ -522,7 +519,6 @@ shape = SubResource("RectangleShape2D_jitfd")
 debug_color = Color(0.27743214, 0.6320554, 0, 0.41960785)
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=1356173833]
-material = SubResource("ShaderMaterial_5k5m7")
 position = Vector2(0, -14)
 sprite_frames = SubResource("SpriteFrames_fry2o")
 animation = &"punch_down"
