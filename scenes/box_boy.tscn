@@ -472,7 +472,6 @@ animations = [{
 size = Vector2(8, 10)
 
 [node name="BoxBoy" type="CharacterBody2D" unique_id=449843534 node_paths=PackedStringArray("stats")]
-y_sort_enabled = true
 script = ExtResource("1_85wv2")
 stats = NodePath("Combat/Stats")
 
@@ -485,6 +484,7 @@ metadata/_custom_type_script = "uid://cd5m4c51jnho2"
 
 [node name="HealthComponent" type="Node" parent="Combat" unique_id=1976610980]
 script = ExtResource("5_in87m")
+max_health = 20
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="Combat" unique_id=1594260097]

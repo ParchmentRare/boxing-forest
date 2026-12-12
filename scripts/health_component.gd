@@ -26,7 +26,7 @@ func _ready() -> void:
 ## If health reaches zero, it triggers the `died()` function.
 func damage(amount: int) -> void:
 	health = max(health - amount, 0)
-
+	print(health)
 	health_decreased.emit(amount)
 	health_changed.emit(amount)
 

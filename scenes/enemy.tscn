@@ -6,6 +6,44 @@
 [ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="3_xwavj"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_nenq2"]
 [ext_resource type="Script" uid="uid://cd5m4c51jnho2" path="res://scripts/stats.gd" id="6_xwavj"]
+[ext_resource type="Shader" uid="uid://h7h0234da7hg" path="res://scenes/enemy_hit_flash.gdshader" id="7_hitflash"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hitflash"]
+shader = ExtResource("7_hitflash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6awcb"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(256, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjec0"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(272, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4rgx"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(288, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mchx"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(304, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit1"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(192, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit2"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(208, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit3"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(224, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit4"]
+atlas = ExtResource("2_xwavj")
+region = Rect2(240, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
 atlas = ExtResource("2_xwavj")
@@ -73,6 +111,40 @@ region = Rect2(112, 48, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_c4w8v"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6awcb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjec0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4rgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mchx")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit4")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 15.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nenq2")
@@ -155,20 +227,21 @@ size = Vector2(20, 18)
 radius = 659.5127
 
 [node name="RedMushroom" type="CharacterBody2D" unique_id=198771130 node_paths=PackedStringArray("stats")]
-y_sort_enabled = true
 script = ExtResource("1_c4w8v")
 stats = NodePath("Stats")
 metadata/_edit_group_ = true
 
 [node name="MushroomSprite" type="AnimatedSprite2D" parent="." unique_id=357631173]
+material = SubResource("ShaderMaterial_hitflash")
 sprite_frames = SubResource("SpriteFrames_c4w8v")
-animation = &"idle"
+animation = &"death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=280932344]
 shape = SubResource("RectangleShape2D_ssrox")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=321283068]
 script = ExtResource("2_c4w8v")
+max_health = 20
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=212486125]
@@ -182,10 +255,11 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_jitfd")
 debug_color = Color(0.9955109, 0, 0.21196339, 0.41960785)
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1723160469]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1723160469 node_paths=PackedStringArray("health")]
 light_mask = 4
 visibility_layer = 0
 script = ExtResource("4_nenq2")
+health = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bkh176pcg3ein"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=438297821]
@@ -202,7 +276,7 @@ shape = SubResource("CircleShape2D_dbe77")
 
 [node name="Stats" type="Node" parent="." unique_id=1866508747]
 script = ExtResource("6_xwavj")
-base_speed = 90
+base_speed = 30
 metadata/_custom_type_script = "uid://cd5m4c51jnho2"
 
 [connection signal="body_entered" from="DetectRadius" to="." method="_on_detect_radius_body_entered"]
