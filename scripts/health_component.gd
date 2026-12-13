@@ -42,3 +42,10 @@ func get_percentage_health() -> int:
 ## Handles the death event by emitting the `health_depleted` signal.
 func died() -> void:
 	health_depleted.emit()
+
+
+## Restores the entity to full health without triggering death.
+## Used when an enemy is reset because the player left its room.
+func reset() -> void:
+	health = max_health
+	health_changed.emit(0)

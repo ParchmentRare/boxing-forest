@@ -1,7 +1,9 @@
 extends Area2D
 
 ## Colour the world tint shifts to while the fire reward is around.
-@export var ambient_tint := Color(0.75, 0.42, 0.45, 1.0)
+## Kept fairly close to the base ambient so the red shift reads as a gentle
+## warm flush instead of a harsh red wash.
+@export var ambient_tint := Color(0.72, 0.54, 0.58, 1.0)
 @export var tint_duration := 1.2
 @export var pulse_scale := 1.6
 

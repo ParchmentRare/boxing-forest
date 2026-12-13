@@ -32,9 +32,19 @@ var _rng := RandomNumberGenerator.new()
 var _attack_cooldown := 0.0
 var _telegraph_remaining := 0.0
 
+## Where this ghost started and which room it belongs to.
+var spawn_position := Vector2.ZERO
+var home_room := Vector2i.ZERO
+## True while the player is away and this ghost has been reset.
+var _room_inactive := false
+
 
 func _ready() -> void:
 	add_to_group("ghost")
+	add_to_group("enemy")
+
+	spawn_position = global_position
+	home_room = _room_of(global_position)
 
 	# Each ghost needs its own material so a hit flash only affects the ghost
 	# that was actually hit.
@@ -49,9 +59,20 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+
+	# Ghosts only act while the camera is framing their room. When the player
+	# leaves, cancel any in-progress attack and wait for them to come back.
+	if not _is_room_active():
+		if not _room_inactive:
+			_reset_for_room()
+		return
+	_room_inactive = false
+
 	# Only red ghosts attack, and they stop as soon as they become the target
 	# or die.
-	if is_dead or is_green or fireball_scene == null:
+	if is_green or fireball_scene == null:
 		return
 
 	if _telegraph_remaining > 0.0:
@@ -118,6 +139,9 @@ func _begin_telegraph() -> void:
 func _shoot_fireball() -> void:
 	_schedule_next_attack()
 
+	if not _is_room_active():
+		return
+
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player == null:
 		return
@@ -148,6 +172,35 @@ func _cancel_attack() -> void:
 	var material := sprite.material as ShaderMaterial
 	if material:
 		material.set_shader_parameter("flash_amount", 0.0)
+
+
+# --------------------------------------------------
+# Room awareness
+# --------------------------------------------------
+
+func _room_camera() -> RoomCamera:
+	return get_viewport().get_camera_2d() as RoomCamera
+
+
+func _room_of(world_position: Vector2) -> Vector2i:
+	var camera := _room_camera()
+	if camera == null:
+		return Vector2i.ZERO
+	return camera.screen_of(world_position)
+
+
+func _is_room_active() -> bool:
+	var camera := _room_camera()
+	if camera == null:
+		return true
+	return camera.current_screen == home_room
+
+
+## Resets a still-living ghost when the player leaves its room.
+func _reset_for_room() -> void:
+	_room_inactive = true
+	global_position = spawn_position
+	_cancel_attack()
 
 
 # --------------------------------------------------
