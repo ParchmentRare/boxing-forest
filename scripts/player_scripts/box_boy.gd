@@ -31,6 +31,7 @@ var speed := 0
 var attack_range := 0
 var knockback_velocity := Vector2.ZERO
 var is_dead := false
+var dialog_message := ""
 
 
 func _ready() -> void:
@@ -216,10 +217,27 @@ func _on_attack_wind_animation_finished() -> void:
 	attack_sprite.visible = false
 
 
-func _on_player_sprite_animation_finished() -> void:
+func _on_player_sprite_animation_finished():
 	# Only clean up the visuals here; attack() releases the attack state itself.
 	attack_sprite.visible = false
 	fire_particles.emitting = false
+
+
+func _input(event):
+	if event.is_action_pressed("ui_accept"):
+		# Check if player is in the starting area (~x: -60 to -40, y: -30 to -10)
+		var starting_area := Rect2(-60, -30, 20, 20)
+		if starting_area.has_point(global_position):
+			show_npc_dialog()
+
+
+func show_npc_dialog():
+	dialog_message = "Hey kid, you wanna get better at boxing yeah, then you better search this forest for the 3 magical boxing drugs"
+	print("NPC DIALOG: ", dialog_message)
+
+
+func _clear_dialog():
+	pass
 	
 	
 # --------------------------------------------------
