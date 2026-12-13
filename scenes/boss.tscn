@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Script" path="res://scripts/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Shader" path="res://scenes/enemy_hit_flash.gdshader" id="5_flash"]
+[ext_resource type="PackedScene" path="res://scenes/necro_orb.tscn" id="6_orb"]
+[ext_resource type="PackedScene" path="res://scenes/boss_minion.tscn" id="7_minion"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("5_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(26, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(26, 26)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.07, 0.06, 0.12, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.38, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.38, 0.78, 0.52, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Gravekeeper" type="CharacterBody2D" node_paths=PackedStringArray("health")]
+script = ExtResource("1_boss")
+orb_scene = ExtResource("6_orb")
+minion_scene = ExtResource("7_minion")
+health = NodePath("HealthComponent")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+position = Vector2(0, 2)
+z_index = -1
+color = Color(0.05, 0.02, 0.08, 0.35)
+polygon = PackedVector2Array(-22, 0, -16, -7, 0, -10, 16, -7, 22, 0, 16, 7, 0, 10, -16, 7)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -28)
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 160
+
+[node name="Hitbox" type="Area2D" parent="."]
+script = ExtResource("3_hitbox")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+script = ExtResource("4_hurtbox")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="BossHealthBar" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="Root" type="Control" parent="BossHealthBar"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="VBoxContainer" parent="BossHealthBar/Root"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 16.0
+offset_right = 190.0
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="BossHealthBar/Root/Panel"]
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "THE GRAVEKEEPER"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="BossHealthBar/Root/Panel"]
+custom_minimum_size = Vector2(0, 18)
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+max_value = 160.0
+value = 160.0
+show_percentage = false

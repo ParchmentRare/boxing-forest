@@ -1,7 +1,7 @@
 extends Area2D
 class_name Fireball
 
-@export var damage := 5
+@export var damage := 1
 @export var speed := 90.0
 @export var lifetime := 4.0
 

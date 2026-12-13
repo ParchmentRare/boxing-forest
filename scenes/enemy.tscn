@@ -248,6 +248,7 @@ metadata/_custom_type_script = "uid://h4p824w7k1pf"
 light_mask = 16
 visibility_layer = 8
 script = ExtResource("3_xwavj")
+damage = 1
 metadata/_custom_type_script = "uid://djsxd58kerteg"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1837427290]

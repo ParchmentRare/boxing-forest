@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dcumv46qf88vu" path="res://assets/enemies/Barrel Sprite.png" id="1_q36op"]
 [ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="2_ptqd7"]
 [ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="3_n8wf6"]
+[ext_resource type="Script" path="res://scripts/barrel.gd" id="4_barrel"]
+[ext_resource type="PackedScene" path="res://scenes/heart_pickup.tscn" id="5_heart"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
 size = Vector2(12, 12)
@@ -11,6 +13,8 @@ size = Vector2(12, 12)
 size = Vector2(10, 14)
 
 [node name="Barrel" type="StaticBody2D" unique_id=1040650054]
+script = ExtResource("4_barrel")
+heart_scene = ExtResource("5_heart")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=201817681]
 texture = ExtResource("1_q36op")

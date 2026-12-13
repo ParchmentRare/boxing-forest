@@ -44,6 +44,15 @@ func died() -> void:
 	health_depleted.emit()
 
 
+## Restores health up to the maximum without triggering death.
+func heal(amount: int) -> void:
+	if health <= 0:
+		return
+
+	health = min(health + amount, max_health)
+	health_changed.emit(-amount)
+
+
 ## Restores the entity to full health without triggering death.
 ## Used when an enemy is reset because the player left its room.
 func reset() -> void:

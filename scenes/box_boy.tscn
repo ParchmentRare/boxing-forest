@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cni2a7tsjklrf" path="res://assets/player/attack.png" id="5_vhned"]
 [ext_resource type="Texture2D" uid="uid://dgk03v43tu1ds" path="res://assets/player/16x16 Walk.png" id="6_nmg7p"]
 [ext_resource type="Texture2D" uid="uid://c3jokarjseitn" path="res://assets/player/16x16 Punch.png" id="7_6atdq"]
+[ext_resource type="PackedScene" path="res://scenes/player_hud.tscn" id="8_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ssrox"]
 size = Vector2(7, 18)
@@ -484,7 +485,7 @@ metadata/_custom_type_script = "uid://cd5m4c51jnho2"
 
 [node name="HealthComponent" type="Node" parent="Combat" unique_id=1976610980]
 script = ExtResource("5_in87m")
-max_health = 20
+max_health = 6
 metadata/_custom_type_script = "uid://h4p824w7k1pf"
 
 [node name="Hitbox" type="Area2D" parent="Combat" unique_id=1594260097]
@@ -543,6 +544,9 @@ animation = &"punch_down"
 light_mask = 33
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_dcw87")
+
+[node name="PlayerHUD" parent="." instance=ExtResource("8_hud") node_paths=PackedStringArray("health")]
+health = NodePath("../Combat/HealthComponent")
 
 [connection signal="animation_finished" from="Combat/Hitbox/AttackWind" to="." method="_on_attack_wind_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="." method="_on_player_sprite_animation_finished"]

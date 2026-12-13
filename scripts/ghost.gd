@@ -16,7 +16,7 @@ var is_dead := false
 @export_group("Fireball Attack")
 ## Projectile fired by red ghosts. Leave empty to disable attacking.
 @export var fireball_scene: PackedScene
-@export var fireball_damage := 5
+@export var fireball_damage := 1
 @export var fireball_speed := 90.0
 @export var fireball_spawn_offset := 12.0
 ## How long the white flash telegraph lasts before the fireball is fired.

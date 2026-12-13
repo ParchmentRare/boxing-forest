@@ -1,11 +1,22 @@
 extends CharacterBody2D
 
+const GAME_OVER_SCENE := preload("res://scenes/game_over.tscn")
+
 @export var stats: Stats
 
 @onready var sprite: AnimatedSprite2D =  $PlayerSprite
 @onready var attack_sprite: AnimatedSprite2D = $Combat/Hitbox/AttackWind
 @onready var fire_particles: CPUParticles2D = $Combat/Hitbox/FireParticles
 @onready var hitbox: Hitbox = $Combat/Hitbox
+@onready var hurtbox: Hurtbox = $Combat/Hurtbox
+@onready var health: HealthComponent = $Combat/HealthComponent
+
+## How hard the player is pushed away from a hit source.
+@export var knockback_force := 260.0
+## How quickly knockback fades, in pixels per second squared.
+@export var knockback_decay := 900.0
+## How long the player is immune after taking a hit.
+@export var invulnerability_time := 0.7
 
 
 var is_attacking := false
@@ -16,6 +27,8 @@ var attack_animation := false
 var hitbox_offset := Vector2.ZERO
 var speed := 0
 var attack_range := 0
+var knockback_velocity := Vector2.ZERO
+var is_dead := false
 
 
 func _ready() -> void:
@@ -26,6 +39,16 @@ func _ready() -> void:
 	# Initialize Hitbox Offset
 	hitbox_offset = hitbox.position
 
+	hurtbox.hit_taken.connect(_on_hurtbox_hit_taken)
+	health.health_depleted.connect(_on_died)
+
+
+## Restores health. One heart is two half-hearts.
+func heal(amount: int) -> void:
+	if is_dead:
+		return
+	health.heal(amount)
+
 
 ## Grants the player a fiery punch: an orange attack wind and burning bushes.
 func enable_fire_power() -> void:
@@ -34,20 +57,56 @@ func enable_fire_power() -> void:
 	attack_sprite.self_modulate = Color(1, 0.5, 0.15)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+
 	if Input.get_vector("punch_left","punch_right","punch_up","punch_down") and not is_attacking:
 		#print("attack pressed")
 		attack()
 		
 	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
+	velocity = Vector2.ZERO
 	if direction:
 		velocity = direction * speed
-	else:
-		velocity = Vector2.ZERO
+
+	velocity += knockback_velocity
+	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_decay * delta)
 	
 	animate(direction)
 	move_and_slide()
-	
+
+
+## Pushes the player away from the hit and gives a brief window of immunity.
+func _on_hurtbox_hit_taken(_damage: int, direction: Vector2) -> void:
+	if direction != Vector2.ZERO:
+		knockback_velocity = direction * knockback_force
+
+	hurtbox.invulnerable = true
+	sprite.modulate = Color(1.0, 0.4, 0.4)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.2)
+
+	await get_tree().create_timer(invulnerability_time).timeout
+	if not is_dead:
+		hurtbox.invulnerable = false
+
+
+## Stops the player and shows the game over screen.
+func _on_died() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	knockback_velocity = Vector2.ZERO
+	hurtbox.invulnerable = true
+	hurtbox.set_deferred("monitoring", false)
+	hurtbox.set_deferred("monitorable", false)
+
+	var parent := get_tree().current_scene
+	if parent == null:
+		parent = get_tree().root
+	parent.add_child(GAME_OVER_SCENE.instantiate())
+
+
 func animate(direction: Vector2) -> void:
 	if is_attacking:
 		speed = int(float(stats.cur_speed) / 4)
