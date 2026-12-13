@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ghost.gd" id="1_ghost"]
+[ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Texture2D" uid="uid://p321ceoxfwrl" path="res://assets/enemies/Tiny Enemies Vol1/Ghost_16x16.png" id="3_texture"]
+[ext_resource type="Shader" uid="uid://h7h0234da7hg" path="res://scenes/enemy_hit_flash.gdshader" id="4_flash"]
+[ext_resource type="PackedScene" path="res://scenes/fireball.tscn" id="5_fireball"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hitflash"]
+shader = ExtResource("4_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_red0"]
+atlas = ExtResource("3_texture")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_red1"]
+atlas = ExtResource("3_texture")
+region = Rect2(16, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_red2"]
+atlas = ExtResource("3_texture")
+region = Rect2(32, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_red3"]
+atlas = ExtResource("3_texture")
+region = Rect2(48, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_green0"]
+atlas = ExtResource("3_texture")
+region = Rect2(0, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_green1"]
+atlas = ExtResource("3_texture")
+region = Rect2(16, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_green2"]
+atlas = ExtResource("3_texture")
+region = Rect2(32, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_green3"]
+atlas = ExtResource("3_texture")
+region = Rect2(48, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_burst"]
+atlas = ExtResource("3_texture")
+region = Rect2(240, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ghost"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_red0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_red1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_red2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_red3")
+}],
+"loop": 1,
+"name": &"idle_red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_green0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_green1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_green2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_green3")
+}],
+"loop": 1,
+"name": &"idle_green",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_burst")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghost"]
+size = Vector2(12, 12)
+
+[node name="Ghost" type="CharacterBody2D"]
+script = ExtResource("1_ghost")
+fireball_scene = ExtResource("5_fireball")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_hitflash")
+sprite_frames = SubResource("SpriteFrames_ghost")
+animation = &"idle_red"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ghost")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+light_mask = 4
+visibility_layer = 0
+script = ExtResource("2_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_ghost")
+debug_color = Color(0.9873821, 0, 0.31215873, 0.41960785)

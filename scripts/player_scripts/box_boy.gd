@@ -4,10 +4,12 @@ extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D =  $PlayerSprite
 @onready var attack_sprite: AnimatedSprite2D = $Combat/Hitbox/AttackWind
+@onready var fire_particles: CPUParticles2D = $Combat/Hitbox/FireParticles
 @onready var hitbox: Hitbox = $Combat/Hitbox
 
 
 var is_attacking := false
+var has_fire_power := false
 var attack_active_time := 0.15
 var attack_cooldown := 0.35
 var attack_animation := false
@@ -23,6 +25,14 @@ func _ready() -> void:
 	
 	# Initialize Hitbox Offset
 	hitbox_offset = hitbox.position
+
+
+## Grants the player a fiery punch: an orange attack wind and burning bushes.
+func enable_fire_power() -> void:
+	has_fire_power = true
+	add_to_group("fire_powered")
+	attack_sprite.self_modulate = Color(1, 0.5, 0.15)
+
 
 func _physics_process(_delta: float) -> void:
 	if Input.get_vector("punch_left","punch_right","punch_up","punch_down") and not is_attacking:
@@ -79,6 +89,7 @@ func attack() -> void:
 	
 func animate_attack(attack_direction: Vector2) -> void:
 	attack_sprite.visible = true
+	fire_particles.emitting = has_fire_power
 	match attack_direction:
 		Vector2(1,0):
 			sprite.flip_h = false
@@ -113,8 +124,13 @@ func animate_attack(attack_direction: Vector2) -> void:
 			attack_sprite.play("attack_wind")
 			
 
+func _on_attack_wind_animation_finished() -> void:
+	attack_sprite.visible = false
+
+
 func _on_player_sprite_animation_finished() -> void:
 	attack_sprite.visible = false
+	fire_particles.emitting = false
 	await get_tree().create_timer(attack_cooldown).timeout
 	sprite.flip_h = false
 	is_attacking = false

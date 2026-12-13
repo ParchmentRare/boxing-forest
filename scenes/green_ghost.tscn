@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://ccpd04ht6bmsx"]
+
+[ext_resource type="Texture2D" uid="uid://p321ceoxfwrl" path="res://assets/enemies/Tiny Enemies Vol1/Ghost_16x16.png" id="1_dhwph"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uy1o3"]
+atlas = ExtResource("1_dhwph")
+region = Rect2(0, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiku1"]
+atlas = ExtResource("1_dhwph")
+region = Rect2(16, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybtpm"]
+atlas = ExtResource("1_dhwph")
+region = Rect2(32, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6r8w"]
+atlas = ExtResource("1_dhwph")
+region = Rect2(48, 208, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dsjl5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uy1o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiku1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybtpm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6r8w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4bsx"]
+size = Vector2(12, 12)
+
+[node name="GreenGhost" type="CharacterBody2D" unique_id=780397733]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=383085901]
+sprite_frames = SubResource("SpriteFrames_dsjl5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=871646194]
+shape = SubResource("RectangleShape2D_w4bsx")

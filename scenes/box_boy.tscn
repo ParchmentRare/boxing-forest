@@ -506,6 +506,22 @@ visible = false
 sprite_frames = SubResource("SpriteFrames_24d0w")
 animation = &"attack_wind"
 
+[node name="FireParticles" type="CPUParticles2D" parent="Combat/Hitbox"]
+emitting = false
+amount = 18
+lifetime = 0.4
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(7, 7)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -70)
+initial_velocity_min = 8.0
+initial_velocity_max = 28.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color = Color(1, 0.45, 0.12, 1)
+
 [node name="Hurtbox" type="Area2D" parent="Combat" unique_id=1734576326 node_paths=PackedStringArray("health")]
 light_mask = 2
 visibility_layer = 16

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://du2kc3u0w4m5d"]
+
+[ext_resource type="Texture2D" uid="uid://uu50w0lk182r" path="res://assets/tilesets/Trees & Bushes/Bushes/Bush_21.png" id="1_pl53q"]
+[ext_resource type="Script" path="res://scripts/burnable_bush.gd" id="2_burn"]
+[ext_resource type="Script" path="res://scripts/hurtbox.gd" id="3_hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chx0m"]
+size = Vector2(42, 31)
+
+[node name="BurnableBush" type="StaticBody2D" unique_id=1335524184]
+y_sort_enabled = true
+script = ExtResource("2_burn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1798247042]
+texture = ExtResource("1_pl53q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=334342238]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_chx0m")
+
+[node name="BurnHurtbox" type="Area2D" parent="."]
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BurnHurtbox"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_chx0m")
+
+[node name="FireBurst" type="CPUParticles2D" parent="."]
+position = Vector2(0, -4)
+emitting = false
+amount = 28
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(18, 12)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -80)
+initial_velocity_min = 20.0
+initial_velocity_max = 60.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(1, 0.45, 0.12, 1)

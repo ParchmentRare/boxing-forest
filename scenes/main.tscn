@@ -6,15 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://jn2evy8od3jp" path="res://scenes/enemy.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://2dhkpnh4mwit" path="res://scenes/map.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dh3hyjt0ckc1r" path="res://scripts/camera_2d.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://du2kc3u0w4m5d" path="res://burnable_bush.tscn" id="6_o6xl0"]
+[ext_resource type="PackedScene" path="res://scenes/ghost_challenge.tscn" id="7_ghost"]
 
 [sub_resource type="Environment" id="Environment_tbgi4"]
 background_mode = 3
 ambient_light_color = Color(0.33390304, 0.45236087, 0.95763904, 1)
 tonemap_mode = 1
-tonemap_exposure = 2.84
+tonemap_exposure = 2.68
 glow_enabled = true
 glow_intensity = 2.1
 glow_strength = 1.08
+glow_bloom = 0.05
+glow_blend_mode = 2
 
 [node name="Main" type="Node2D" unique_id=2103763754]
 
@@ -28,7 +32,7 @@ position = Vector2(-60, -165)
 environment = SubResource("Environment_tbgi4")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=774001153]
-color = Color(0.47494555, 0.56436116, 0.85008484, 1)
+color = Color(0.5057549, 0.60865045, 0.9591821, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=468894894 node_paths=PackedStringArray("player")]
 anchor_mode = 0
@@ -41,12 +45,36 @@ y_sort_enabled = true
 position = Vector2(-172, -111)
 
 [node name="Enemy" parent="World" unique_id=198771130 instance=ExtResource("3_sugp2")]
-position = Vector2(160, -355)
+position = Vector2(45, -316)
 motion_mode = 1
 
 [node name="BoxBoy" parent="World" unique_id=449843534 instance=ExtResource("1_o5qli")]
 position = Vector2(-53.38, -25.04)
 motion_mode = 1
+
+[node name="GhostChallenge" parent="World" unique_id=335166568 instance=ExtResource("7_ghost")]
+position = Vector2(-59, -822)
+
+[node name="Bushes" type="Node2D" parent="World" unique_id=248717053]
+y_sort_enabled = true
+
+[node name="BurnableBush" parent="World/Bushes" unique_id=1335524184 instance=ExtResource("6_o6xl0")]
+position = Vector2(169, -480)
+
+[node name="BurnableBush2" parent="World/Bushes" unique_id=790771773 instance=ExtResource("6_o6xl0")]
+position = Vector2(170, -462)
+
+[node name="BurnableBush3" parent="World/Bushes" unique_id=776751068 instance=ExtResource("6_o6xl0")]
+position = Vector2(170, -438)
+
+[node name="BurnableBush4" parent="World/Bushes" unique_id=1681117229 instance=ExtResource("6_o6xl0")]
+position = Vector2(-274, -479)
+
+[node name="BurnableBush5" parent="World/Bushes" unique_id=985888487 instance=ExtResource("6_o6xl0")]
+position = Vector2(-273, -461)
+
+[node name="BurnableBush6" parent="World/Bushes" unique_id=1123922536 instance=ExtResource("6_o6xl0")]
+position = Vector2(-273, -437)
 
 [node name="Trees" type="Node2D" parent="World" unique_id=194215248]
 y_sort_enabled = true
@@ -54,6 +82,81 @@ position = Vector2(-54, -28)
 
 [node name="Tree1" parent="World/Trees" unique_id=211293688 instance=ExtResource("2_tefeu")]
 position = Vector2(-208, -71)
+
+[node name="Tree39" parent="World/Trees" unique_id=940310513 instance=ExtResource("2_tefeu")]
+position = Vector2(-212, -568)
+
+[node name="Tree40" parent="World/Trees" unique_id=339005637 instance=ExtResource("2_tefeu")]
+position = Vector2(-221, -513)
+
+[node name="Tree41" parent="World/Trees" unique_id=199913170 instance=ExtResource("2_tefeu")]
+position = Vector2(-211, -532)
+
+[node name="Tree42" parent="World/Trees" unique_id=1292700213 instance=ExtResource("2_tefeu")]
+position = Vector2(-218, -478)
+
+[node name="Tree43" parent="World/Trees" unique_id=1402360967 instance=ExtResource("2_tefeu")]
+position = Vector2(-216, -302)
+
+[node name="Tree44" parent="World/Trees" unique_id=1612357909 instance=ExtResource("2_tefeu")]
+position = Vector2(-212, -271)
+
+[node name="Tree45" parent="World/Trees" unique_id=200487916 instance=ExtResource("2_tefeu")]
+position = Vector2(-215, -221)
+
+[node name="Tree48" parent="World/Trees" unique_id=1127464995 instance=ExtResource("2_tefeu")]
+position = Vector2(204, -316)
+
+[node name="Tree49" parent="World/Trees" unique_id=1236745419 instance=ExtResource("2_tefeu")]
+position = Vector2(219, -561)
+
+[node name="Tree50" parent="World/Trees" unique_id=1385618857 instance=ExtResource("2_tefeu")]
+position = Vector2(220, -523)
+
+[node name="Tree51" parent="World/Trees" unique_id=1622633525 instance=ExtResource("2_tefeu")]
+position = Vector2(223, -521)
+
+[node name="Tree52" parent="World/Trees" unique_id=366730004 instance=ExtResource("2_tefeu")]
+position = Vector2(223, -483)
+
+[node name="Tree53" parent="World/Trees" unique_id=937663641 instance=ExtResource("2_tefeu")]
+position = Vector2(228, -256)
+
+[node name="Tree54" parent="World/Trees" unique_id=442052833 instance=ExtResource("2_tefeu")]
+position = Vector2(225, -206)
+
+[node name="Tree55" parent="World/Trees" unique_id=1237882603 instance=ExtResource("2_tefeu")]
+position = Vector2(225, -306)
+
+[node name="Tree56" parent="World/Trees" unique_id=219980535 instance=ExtResource("2_tefeu")]
+position = Vector2(219, -561)
+
+[node name="Tree57" parent="World/Trees" unique_id=843231065 instance=ExtResource("2_tefeu")]
+position = Vector2(220, -523)
+
+[node name="Tree58" parent="World/Trees" unique_id=183759228 instance=ExtResource("2_tefeu")]
+position = Vector2(223, -521)
+
+[node name="Tree59" parent="World/Trees" unique_id=383473731 instance=ExtResource("2_tefeu")]
+position = Vector2(223, -483)
+
+[node name="Tree60" parent="World/Trees" unique_id=1330194954 instance=ExtResource("2_tefeu")]
+position = Vector2(222, -232)
+
+[node name="Tree61" parent="World/Trees" unique_id=2128676312 instance=ExtResource("2_tefeu")]
+position = Vector2(225, -206)
+
+[node name="Tree62" parent="World/Trees" unique_id=1916125986 instance=ExtResource("2_tefeu")]
+position = Vector2(204, -162)
+
+[node name="Tree63" parent="World/Trees" unique_id=646053416 instance=ExtResource("2_tefeu")]
+position = Vector2(245, -112)
+
+[node name="Tree46" parent="World/Trees" unique_id=2068180458 instance=ExtResource("2_tefeu")]
+position = Vector2(-215, -185)
+
+[node name="Tree47" parent="World/Trees" unique_id=331044627 instance=ExtResource("2_tefeu")]
+position = Vector2(-258, -134)
 
 [node name="Tree25" parent="World/Trees" unique_id=641220997 instance=ExtResource("2_tefeu")]
 position = Vector2(-247, -22)
