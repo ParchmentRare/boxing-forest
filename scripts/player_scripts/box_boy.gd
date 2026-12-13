@@ -24,6 +24,8 @@ var has_fire_power := false
 var attack_active_time := 0.15
 var attack_cooldown := 0.35
 var attack_animation := false
+## Minimum right-stick tilt before a punch direction is read.
+var punch_deadzone := 0.25
 var hitbox_offset := Vector2.ZERO
 var speed := 0
 var attack_range := 0
@@ -61,9 +63,12 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 
-	if Input.get_vector("punch_left","punch_right","punch_up","punch_down") and not is_attacking:
-		#print("attack pressed")
-		attack()
+	var punch_direction := _snap_direction(
+		Input.get_vector("punch_left", "punch_right", "punch_up", "punch_down"),
+		punch_deadzone
+	)
+	if punch_direction != Vector2.ZERO and not is_attacking:
+		attack(punch_direction)
 		
 	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
 	velocity = Vector2.ZERO
@@ -135,107 +140,138 @@ func animate(direction: Vector2) -> void:
 		sprite.pause()
 			
 	
-func attack() -> void:
-	var attack_direction = Input.get_vector("punch_left","punch_right","punch_up","punch_down")
+func attack(attack_direction: Vector2 = Vector2.ZERO) -> void:
+	if is_attacking or is_dead:
+		return
+
+	var direction := _snap_direction(attack_direction, punch_deadzone)
+	if direction == Vector2.ZERO:
+		direction = _snap_direction(
+			Input.get_vector("punch_left", "punch_right", "punch_up", "punch_down"),
+			punch_deadzone
+		)
+	if direction == Vector2.ZERO:
+		return
+
 	is_attacking = true
 	hitbox.monitoring = true
-	update_hitbox_offset(attack_direction)
-	animate_attack(attack_direction)
-	
+	update_hitbox_offset(direction)
+	animate_attack(direction)
+
 	await get_tree().create_timer(attack_active_time).timeout
 	hitbox.monitoring = false
-	
-	
+
+	await get_tree().create_timer(attack_cooldown).timeout
+	if is_dead:
+		return
+
+	# Always release the attack state, even if the punch animation was
+	# interrupted, so the player can never get stuck mid-punch.
+	is_attacking = false
+	sprite.flip_h = false
+
+
 func animate_attack(attack_direction: Vector2) -> void:
 	attack_sprite.visible = true
 	fire_particles.emitting = has_fire_power
-	match attack_direction:
-		Vector2(1,0):
+
+	match _direction_index(attack_direction):
+		0: # right
 			sprite.flip_h = false
+			attack_sprite.flip_h = false
 			sprite.play("punch_side")
-			attack_sprite.play("attack_wind")
-		Vector2(-1,0):
-			sprite.flip_h = true
-			attack_sprite.play("attack_wind")
-			sprite.play("punch_side")
-		Vector2(0,1):
+		1: # down-right
+			sprite.flip_h = false
+			attack_sprite.flip_h = false
+			sprite.play("punch_downside")
+		2: # down
+			sprite.flip_h = false
+			attack_sprite.flip_h = false
 			sprite.play("punch_down")
-			attack_sprite.play("attack_wind")
+		3: # down-left
+			sprite.flip_h = true
+			attack_sprite.flip_h = true
+			sprite.play("punch_downside")
+		4: # left
+			sprite.flip_h = true
+			attack_sprite.flip_h = true
+			sprite.play("punch_side")
+		5: # up-left
+			sprite.flip_h = true
+			attack_sprite.flip_h = true
+			sprite.play("punch_upside")
+		6: # up
 			sprite.flip_h = false
-		Vector2(0,-1):
+			attack_sprite.flip_h = false
 			sprite.play("punch_up")
-			attack_sprite.play("attack_wind")
-		Vector2(sqrt(.5),sqrt(.5)):
-			sprite.play("punch_downside")
-			attack_sprite.play("attack_wind")
+		7: # up-right
 			sprite.flip_h = false
-		Vector2(sqrt(.5),-sqrt(.5)):
+			attack_sprite.flip_h = false
 			sprite.play("punch_upside")
-			attack_sprite.play("attack_wind")
-			sprite.flip_h = false
-		Vector2(-sqrt(.5),sqrt(.5)):
-			sprite.flip_h = true
-			sprite.play("punch_downside")
-			attack_sprite.play("attack_wind")
-		Vector2(-sqrt(.5),-sqrt(.5)):
-			sprite.flip_h = true
-			sprite.play("punch_upside")
-			attack_sprite.play("attack_wind")
-			
+
+	attack_sprite.play("attack_wind")
+
 
 func _on_attack_wind_animation_finished() -> void:
 	attack_sprite.visible = false
 
 
 func _on_player_sprite_animation_finished() -> void:
+	# Only clean up the visuals here; attack() releases the attack state itself.
 	attack_sprite.visible = false
 	fire_particles.emitting = false
-	await get_tree().create_timer(attack_cooldown).timeout
-	sprite.flip_h = false
-	is_attacking = false
 	
 	
+# --------------------------------------------------
+# Aiming
+# --------------------------------------------------
+
+## Snaps analog stick input to one of eight punch directions.
+func _snap_direction(input_vector: Vector2, deadzone: float = 0.25) -> Vector2:
+	if input_vector.length() < deadzone:
+		return Vector2.ZERO
+	return Vector2.RIGHT.rotated(_direction_index(input_vector) * TAU / 8.0)
+
+
+## Returns 0-7 for right, down-right, down, down-left, left, up-left, up, up-right.
+func _direction_index(direction: Vector2) -> int:
+	return posmod(roundi(direction.angle() / (TAU / 8.0)), 8)
+
+
 # --------------------------------------------------
 # HitBox Offset
 # --------------------------------------------------
 
-func update_hitbox_offset(attack_direction) -> void:
-	print(attack_direction)
+func update_hitbox_offset(attack_direction: Vector2) -> void:
 	var x := attack_range
 	var y := attack_range
-	match attack_direction:
-		Vector2(1,0):
-			attack_sprite.flip_h = false
+
+	match _direction_index(attack_direction):
+		0: # right
 			hitbox.rotation = 0
-			hitbox_offset = Vector2(x,0)
-		Vector2(-1,0):
-			hitbox.rotation = 0
-			attack_sprite.flip_h = true
-			hitbox_offset = Vector2(-x,0)
-		Vector2(0,1):
-			attack_sprite.flip_h = false
-			hitbox_offset = Vector2(0,y)
+			hitbox_offset = Vector2(x, 0)
+		1: # down-right
+			hitbox.rotation = 0.785
+			hitbox_offset = Vector2(x, y)
+		2: # down
 			hitbox.rotation = 1.5707
-		Vector2(0,-1):
-			attack_sprite.flip_h = false
-			hitbox_offset = Vector2(0,-y)
+			hitbox_offset = Vector2(0, y)
+		3: # down-left
+			hitbox.rotation = -0.785
+			hitbox_offset = Vector2(-x, y)
+		4: # left
+			hitbox.rotation = 0
+			hitbox_offset = Vector2(-x, 0)
+		5: # up-left
+			hitbox.rotation = 0.785
+			hitbox_offset = Vector2(-x, -y)
+		6: # up
 			hitbox.rotation = -1.5707
-		Vector2(sqrt(.5),sqrt(.5)):
-			attack_sprite.flip_h = false
-			hitbox_offset = Vector2(x,y)
-			hitbox.rotation = .785
-		Vector2(sqrt(.5),-sqrt(.5)):
-			attack_sprite.flip_h = false
-			hitbox_offset = Vector2(x,-y)
-			hitbox.rotation = -.785
-		Vector2(-sqrt(.5),sqrt(.5)):
-			attack_sprite.flip_h = true
-			hitbox_offset = Vector2(-x,y)
-			hitbox.rotation = -.785
-		Vector2(-sqrt(.5),-sqrt(.5)):
-			attack_sprite.flip_h = true
-			hitbox_offset = Vector2(-x,-y)
-			hitbox.rotation = .785
+			hitbox_offset = Vector2(0, -y)
+		7: # up-right
+			hitbox.rotation = -0.785
+			hitbox_offset = Vector2(x, -y)
+
 	hitbox.position = hitbox_offset
 		
 		
