@@ -64,4 +64,8 @@ func _spawn_reward() -> void:
 	if reward_scene == null:
 		return
 
-	add_child(reward_scene.instantiate())
+	var reward := reward_scene.instantiate()
+	var spawn := get_node_or_null("RewardSpawn") as Node2D
+	if spawn:
+		reward.position = spawn.position
+	add_child(reward)

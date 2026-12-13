@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://2dhkpnh4mwit" path="res://scenes/map.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dh3hyjt0ckc1r" path="res://scripts/camera_2d.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://du2kc3u0w4m5d" path="res://burnable_bush.tscn" id="6_o6xl0"]
-[ext_resource type="PackedScene" path="res://scenes/ghost_challenge.tscn" id="7_ghost"]
+[ext_resource type="PackedScene" uid="uid://6qsw5l874umj" path="res://scenes/ghost_challenge.tscn" id="7_ghost"]
 
 [sub_resource type="Environment" id="Environment_tbgi4"]
 background_mode = 3
@@ -53,7 +53,7 @@ position = Vector2(-53.38, -25.04)
 motion_mode = 1
 
 [node name="GhostChallenge" parent="World" unique_id=335166568 instance=ExtResource("7_ghost")]
-position = Vector2(-59, -822)
+position = Vector2(-59, -817)
 
 [node name="Bushes" type="Node2D" parent="World" unique_id=248717053]
 y_sort_enabled = true

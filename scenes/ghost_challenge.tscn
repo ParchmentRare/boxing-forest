@@ -1,11 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://6qsw5l874umj"]
 
-[ext_resource type="Script" path="res://scripts/ghost_challenge.gd" id="1_challenge"]
+[ext_resource type="Script" uid="uid://cxix5cvll4sip" path="res://scripts/ghost_challenge.gd" id="1_challenge"]
 [ext_resource type="PackedScene" path="res://scenes/ghost.tscn" id="2_ghost"]
 [ext_resource type="PackedScene" path="res://scenes/fire_pickup.tscn" id="3_reward"]
 
-[node name="GhostChallenge" type="Node2D"]
+[node name="GhostChallenge" type="Node2D" unique_id=1364186317]
 y_sort_enabled = true
 script = ExtResource("1_challenge")
 ghost_scene = ExtResource("2_ghost")
 reward_scene = ExtResource("3_reward")
+
+[node name="RewardSpawn" type="Marker2D" parent="." unique_id=407207288]
+position = Vector2(2, -77)
