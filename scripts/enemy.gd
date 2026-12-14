@@ -54,6 +54,12 @@ func _ready() -> void:
 	speed = stats.cur_speed
 	spawn_position = global_position
 	home_room = _room_of(global_position)
+
+	# Every enemy needs its own shader material, otherwise a hit flash on one
+	# mushroom lights up every other enemy using the same scene resource.
+	if sprite.material:
+		sprite.material = sprite.material.duplicate()
+
 	if detect_shape and detect_shape.shape is CircleShape2D:
 		detect_radius = (detect_shape.shape as CircleShape2D).radius * detect_shape.scale.x
 
@@ -93,6 +99,7 @@ func _on_hurtbox_hit_taken(_damage: int, direction: Vector2) -> void:
 
 	knockback_velocity = direction * knockback_force
 
+	Sfx.play("hit", global_position, -6.0, 1.0, true)
 	is_hurting = true
 	sprite.play("hit")
 	flash_white()
@@ -163,6 +170,7 @@ func die() -> void:
 	is_hurting = false
 	velocity = Vector2.ZERO
 	knockback_velocity = Vector2.ZERO
+	Sfx.play("enemy_death", global_position, -5.0, 1.0, true)
 
 	# A corpse should not keep dealing contact damage or be hittable.
 	hitbox.set_deferred("monitoring", false)

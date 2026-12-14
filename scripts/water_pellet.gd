@@ -17,6 +17,7 @@ func _ready() -> void:
 	add_to_group("water_pellet")
 	body_entered.connect(_on_body_entered)
 	rotation = direction.angle()
+	Sfx.play("pellet_launch", global_position, -10.0, 1.0, true)
 	queue_redraw()
 	get_tree().create_timer(lifetime).timeout.connect(queue_free)
 
@@ -46,10 +47,12 @@ func _on_body_entered(body: Node2D) -> void:
 		var hurtbox := body.get_node_or_null("Combat/Hurtbox")
 		if hurtbox:
 			hurtbox.take_hit(damage, global_position)
+		Sfx.play("pellet_hit", global_position, -8.0, 1.0, true)
 		queue_free()
 	elif body.is_in_group("enemy"):
 		# Pass through the toad and its allies instead of splashing on them.
 		return
 	else:
 		# Hit a wall or prop.
+		Sfx.play("pellet_hit", global_position, -10.0, 1.0, true)
 		queue_free()

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjtf5cv22w047"
+path="res://.godot/imported/synth_bass_chime_positive.wav-7c647b114d1d6ac3ad4c68265894f0d0.sample"
+
+[deps]
+
+source_file="res://assets/sound/Musical Effects/synth_bass_chime_positive.wav"
+dest_files=["res://.godot/imported/synth_bass_chime_positive.wav-7c647b114d1d6ac3ad4c68265894f0d0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -220,6 +220,7 @@ func _on_hit(_damage: int, direction: Vector2) -> void:
 
 	_knockback = direction * knockback_force
 	_flash_white(0.12)
+	Sfx.play("hit", global_position, -7.0, 0.9, true)
 
 	# A solid hit staggers the toad out of its wind-up or lunge.
 	if _state == STATE_TELEGRAPH or _state == STATE_DASH:
@@ -368,6 +369,7 @@ func die() -> void:
 	_state = STATE_IDLE
 	velocity = Vector2.ZERO
 	_knockback = Vector2.ZERO
+	Sfx.play("squelch", global_position, -6.0, 0.95, true)
 
 	hitbox.set_deferred("monitoring", false)
 	hurtbox.set_deferred("monitoring", false)

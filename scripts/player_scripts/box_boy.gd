@@ -2,6 +2,10 @@ extends CharacterBody2D
 
 const GAME_OVER_SCENE := preload("res://scenes/game_over.tscn")
 
+## Water and ice tiles used by the ice dash.
+const WATER_TILES: Array[Vector2i] = [Vector2i(7, 30), Vector2i(7, 31)]
+const ICE_TILE := Vector2i(14, 30)
+
 @export var stats: Stats
 
 @onready var sprite: AnimatedSprite2D =  $PlayerSprite
@@ -10,6 +14,7 @@ const GAME_OVER_SCENE := preload("res://scenes/game_over.tscn")
 @onready var hitbox: Hitbox = $Combat/Hitbox
 @onready var hurtbox: Hurtbox = $Combat/Hurtbox
 @onready var health: HealthComponent = $Combat/HealthComponent
+@onready var dash_particles: CPUParticles2D = $DashParticles
 
 ## How hard the player is pushed away from a hit source.
 @export var knockback_force := 260.0
@@ -17,10 +22,28 @@ const GAME_OVER_SCENE := preload("res://scenes/game_over.tscn")
 @export var knockback_decay := 900.0
 ## How long the player is immune after taking a hit.
 @export var invulnerability_time := 0.7
+## How far around the player water freezes while dashing, in pixels.
+@export var freeze_radius := 48.0
+## Dash speed and duration. At the defaults the dash covers ~83 pixels.
+@export var dash_speed := 520.0
+@export var dash_duration := 0.16
+@export var dash_cooldown := 0.45
+## Time between footstep sounds while walking, in seconds.
+@export var footstep_interval := 0.33
+@export var footstep_volume_db := -14.0
+## Random pitch variation so repeated steps do not sound mechanical.
+@export var footstep_pitch_jitter := 0.06
 
 
 var is_attacking := false
 var has_fire_power := false
+var has_ice_power := false
+var is_dashing := false
+var dash_time_left := 0.0
+var dash_cooldown_left := 0.0
+var dash_direction := Vector2.ZERO
+var facing_direction := Vector2.DOWN
+var _freeze_tilemap: TileMapLayer
 var attack_active_time := 0.15
 var attack_cooldown := 0.35
 var attack_animation := false
@@ -31,13 +54,16 @@ var speed := 0
 var attack_range := 0
 var knockback_velocity := Vector2.ZERO
 var is_dead := false
-var dialog_message := ""
+var _footstep_cooldown := 0.0
+var _footstep_index := 0
+var _footstep_rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	add_to_group("player")
 	speed = stats.cur_speed
 	attack_range = stats.cur_attack_range
+	_footstep_rng.randomize()
 	
 	# Initialize Hitbox Offset
 	hitbox_offset = hitbox.position
@@ -60,8 +86,32 @@ func enable_fire_power() -> void:
 	attack_sprite.self_modulate = Color(1, 0.5, 0.15)
 
 
+## Grants the player an icy dash that freezes water in its path.
+func enable_ice_power() -> void:
+	has_ice_power = true
+	add_to_group("ice_powered")
+
+
 func _physics_process(delta: float) -> void:
 	if is_dead:
+		return
+
+	if dash_cooldown_left > 0.0:
+		dash_cooldown_left = maxf(dash_cooldown_left - delta, 0.0)
+
+	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
+	if direction != Vector2.ZERO:
+		facing_direction = direction.normalized()
+
+	if is_dashing:
+		_update_dash(delta)
+		return
+
+	# Space takes priority over a held punch so the dash stays responsive.
+	if has_ice_power and not is_attacking and Input.is_action_just_pressed("dash") \
+			and dash_cooldown_left <= 0.0:
+		_start_dash(direction)
+		_update_dash(delta)
 		return
 
 	var punch_direction := _snap_direction(
@@ -70,8 +120,7 @@ func _physics_process(delta: float) -> void:
 	)
 	if punch_direction != Vector2.ZERO and not is_attacking:
 		attack(punch_direction)
-		
-	var direction := Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down")
+
 	velocity = Vector2.ZERO
 	if direction:
 		velocity = direction * speed
@@ -81,6 +130,85 @@ func _physics_process(delta: float) -> void:
 	
 	animate(direction)
 	move_and_slide()
+	_update_footsteps(delta, direction)
+
+
+## Plays a soft step on a timer while the player is walking.
+func _update_footsteps(delta: float, direction: Vector2) -> void:
+	if direction == Vector2.ZERO:
+		# Make the next step sound immediate when walking resumes.
+		_footstep_cooldown = 0.0
+		return
+
+	_footstep_cooldown -= delta
+	if _footstep_cooldown > 0.0:
+		return
+
+	_footstep_cooldown = footstep_interval
+	_footstep_index = (_footstep_index % 4) + 1
+	var pitch := 1.0 + _footstep_rng.randf_range(
+		-footstep_pitch_jitter, footstep_pitch_jitter)
+	Sfx.play("footstep_%d" % _footstep_index, global_position,
+		footstep_volume_db, pitch, true)
+
+
+## Starts a short burst of movement in the given direction, or in the
+## direction the player last faced when standing still.
+func _start_dash(direction: Vector2) -> void:
+	is_dashing = true
+	dash_direction = direction.normalized() if direction != Vector2.ZERO else facing_direction
+	dash_time_left = dash_duration
+	knockback_velocity = Vector2.ZERO
+	velocity = dash_direction * dash_speed
+	Sfx.play("dash", global_position, -4.0, 1.0, true)
+	dash_particles.emitting = true
+	_freeze_water_around()
+
+
+func _update_dash(delta: float) -> void:
+	velocity = dash_direction * dash_speed
+	_freeze_water_around()
+	animate(dash_direction)
+	move_and_slide()
+
+	dash_time_left -= delta
+	if dash_time_left <= 0.0:
+		is_dashing = false
+		dash_cooldown_left = dash_cooldown
+		dash_particles.emitting = false
+
+
+## Replaces water tiles within the dash radius with ice, removing their
+## collision so the player can travel over them.
+func _freeze_water_around() -> void:
+	if _freeze_tilemap == null:
+		_freeze_tilemap = get_tree().get_first_node_in_group("freeze_tilemap") as TileMapLayer
+		if _freeze_tilemap == null:
+			return
+
+	var origin := _freeze_tilemap.to_local(global_position)
+	var origin_cell := _freeze_tilemap.local_to_map(origin)
+	var tile_size := float(_freeze_tilemap.tile_set.tile_size.x)
+	var cell_radius := int(ceil(freeze_radius / tile_size))
+	var froze_any := false
+
+	for y in range(origin_cell.y - cell_radius, origin_cell.y + cell_radius + 1):
+		for x in range(origin_cell.x - cell_radius, origin_cell.x + cell_radius + 1):
+			var cell := Vector2i(x, y)
+			var atlas := _freeze_tilemap.get_cell_atlas_coords(cell)
+			if not WATER_TILES.has(atlas):
+				continue
+
+			var cell_center := _freeze_tilemap.to_global(_freeze_tilemap.map_to_local(cell))
+			if cell_center.distance_to(global_position) > freeze_radius:
+				continue
+
+			var source_id := _freeze_tilemap.get_cell_source_id(cell)
+			_freeze_tilemap.set_cell(cell, source_id, ICE_TILE)
+			froze_any = true
+
+	if froze_any:
+		Sfx.play("freeze", global_position, -8.0, 1.0, true)
 
 
 ## Pushes the player away from the hit and gives a brief window of immunity.
@@ -88,6 +216,7 @@ func _on_hurtbox_hit_taken(_damage: int, direction: Vector2) -> void:
 	if direction != Vector2.ZERO:
 		knockback_velocity = direction * knockback_force
 
+	Sfx.play("hit", global_position, -5.0, 1.0, true)
 	hurtbox.invulnerable = true
 	sprite.modulate = Color(1.0, 0.4, 0.4)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.2)
@@ -103,6 +232,7 @@ func _on_died() -> void:
 		return
 	is_dead = true
 	knockback_velocity = Vector2.ZERO
+	dash_particles.emitting = false
 	hurtbox.invulnerable = true
 	hurtbox.set_deferred("monitoring", false)
 	hurtbox.set_deferred("monitorable", false)
@@ -158,6 +288,7 @@ func attack(attack_direction: Vector2 = Vector2.ZERO) -> void:
 	hitbox.monitoring = true
 	update_hitbox_offset(direction)
 	animate_attack(direction)
+	Sfx.play("punch_swing", global_position, -7.0, 1.0, true)
 
 	await get_tree().create_timer(attack_active_time).timeout
 	hitbox.monitoring = false
@@ -223,23 +354,6 @@ func _on_player_sprite_animation_finished():
 	fire_particles.emitting = false
 
 
-func _input(event):
-	if event.is_action_pressed("ui_accept"):
-		# Check if player is in the starting area (~x: -60 to -40, y: -30 to -10)
-		var starting_area := Rect2(-60, -30, 20, 20)
-		if starting_area.has_point(global_position):
-			show_npc_dialog()
-
-
-func show_npc_dialog():
-	dialog_message = "Hey kid, you wanna get better at boxing yeah, then you better search this forest for the 3 magical boxing drugs"
-	print("NPC DIALOG: ", dialog_message)
-
-
-func _clear_dialog():
-	pass
-	
-	
 # --------------------------------------------------
 # Aiming
 # --------------------------------------------------

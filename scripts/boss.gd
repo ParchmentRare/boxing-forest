@@ -149,6 +149,7 @@ func _enter_phase_two() -> void:
 	_enraged = true
 	sprite.play("idle_enraged")
 	_set_bar_color(Color(0.94, 0.27, 0.27))
+	Sfx.play("boss_enrage", global_position, -4.0, 1.0, true)
 
 	# A short, readable pause, then an immediate ring of orbs.
 	_cooldown = 0.0
@@ -162,6 +163,7 @@ func _on_hit(_damage: int, _direction: Vector2) -> void:
 		return
 
 	_flash_white(0.12)
+	Sfx.play("heavy_hit", global_position, -6.0, 0.85, true)
 
 
 func die() -> void:
@@ -173,6 +175,7 @@ func die() -> void:
 	_telegraph = 0.0
 	_pending_attack = ""
 	velocity = Vector2.ZERO
+	Sfx.play("boss_death", global_position, -3.0, 1.0, true)
 
 	hurtbox.set_deferred("monitoring", false)
 	hurtbox.set_deferred("monitorable", false)

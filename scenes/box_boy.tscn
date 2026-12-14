@@ -472,6 +472,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcw87"]
 size = Vector2(8, 10)
 
+[sub_resource type="Gradient" id="Gradient_dash"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.8, 0.95, 1, 1, 0.55, 0.85, 1, 0.85, 0.45, 0.75, 1, 0)
+
 [node name="BoxBoy" type="CharacterBody2D" unique_id=449843534 node_paths=PackedStringArray("stats")]
 script = ExtResource("1_85wv2")
 stats = NodePath("Combat/Stats")
@@ -547,6 +551,23 @@ shape = SubResource("RectangleShape2D_dcw87")
 
 [node name="PlayerHUD" parent="." instance=ExtResource("8_hud") node_paths=PackedStringArray("health")]
 health = NodePath("../Combat/HealthComponent")
+
+[node name="DashParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.5
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(6, 8)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color = Color(0.7, 0.9, 1, 1)
+color_ramp = SubResource("Gradient_dash")
 
 [connection signal="animation_finished" from="Combat/Hitbox/AttackWind" to="." method="_on_attack_wind_animation_finished"]
 [connection signal="animation_finished" from="PlayerSprite" to="." method="_on_player_sprite_animation_finished"]

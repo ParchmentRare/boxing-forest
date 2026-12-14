@@ -23,6 +23,7 @@ func _ready() -> void:
 	sprite.scale = Vector2(scale_amount, scale_amount)
 	_build_frames()
 	sprite.play("fly")
+	Sfx.play("orb_launch", global_position, -9.0, 1.0, true)
 	get_tree().create_timer(lifetime).timeout.connect(queue_free)
 
 
@@ -33,6 +34,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		Sfx.play("orb_hit", global_position, -7.0, 1.0, true)
 		var hurtbox := body.get_node_or_null("Combat/Hurtbox")
 		if hurtbox:
 			hurtbox.take_hit(damage, global_position)
@@ -42,6 +44,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	else:
 		# Hit a wall or prop.
+		Sfx.play("orb_hit", global_position, -9.0, 1.0, true)
 		queue_free()
 
 

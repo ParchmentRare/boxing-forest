@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b0nkxo5b66wuu"
+path="res://.godot/imported/harpsichord_positive_long.wav-7b2bc5df701835f78ed298c56e81014f.sample"
+
+[deps]
+
+source_file="res://assets/sound/Musical Effects/harpsichord_positive_long.wav"
+dest_files=["res://.godot/imported/harpsichord_positive_long.wav-7b2bc5df701835f78ed298c56e81014f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

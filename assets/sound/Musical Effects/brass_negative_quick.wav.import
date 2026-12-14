@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bsl600wdfea1t"
+path="res://.godot/imported/brass_negative_quick.wav-a7ba22fe4767416e2d826d3150e01abf.sample"
+
+[deps]
+
+source_file="res://assets/sound/Musical Effects/brass_negative_quick.wav"
+dest_files=["res://.godot/imported/brass_negative_quick.wav-a7ba22fe4767416e2d826d3150e01abf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://by3qv6rwyedqf"]
+
+[ext_resource type="Script" uid="uid://htiqvqgg1m3s" path="res://scripts/final_boss.gd" id="1_final"]
+[ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Shader" uid="uid://h7h0234da7hg" path="res://scenes/enemy_hit_flash.gdshader" id="5_flash"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("5_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(13, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(44, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(16, 26)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.06, 0.07, 0.12, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.45, 0.72, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.3, 0.56, 0.96, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="FinalBoss" type="CharacterBody2D" unique_id=683743114]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_final")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1264136764]
+z_index = -1
+position = Vector2(0, 1)
+color = Color(0.04, 0.04, 0.1, 0.4)
+polygon = PackedVector2Array(-15, 0, -11, -4, 0, -6, 11, -4, 15, 0, 11, 4, 0, 6, -11, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1955805227]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1650854095]
+position = Vector2(-0.5, -7)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=552877879]
+script = ExtResource("2_health")
+max_health = 160
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1462813941]
+position = Vector2(-26, -3)
+monitoring = false
+script = ExtResource("3_hitbox")
+damage = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2065630971]
+shape = SubResource("RectangleShape2D_hit")
+debug_color = Color(0.2, 0.5, 1, 0.42)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=618890910 node_paths=PackedStringArray("health")]
+position = Vector2(0, -13)
+script = ExtResource("4_hurtbox")
+health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1885666217]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hurt")
+debug_color = Color(0.3, 0.7, 1, 0.42)
+
+[node name="BossHealthBar" type="CanvasLayer" parent="." unique_id=652915882]
+layer = 15
+
+[node name="Root" type="Control" parent="BossHealthBar" unique_id=588059694]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="VBoxContainer" parent="BossHealthBar/Root" unique_id=354021669]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 16.0
+offset_right = 190.0
+offset_bottom = 62.0
+grow_horizontal = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="BossHealthBar/Root/Panel" unique_id=1785389803]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.92, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "THE BLUE BOXER"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="BossHealthBar/Root/Panel" unique_id=1810580269]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+max_value = 160.0
+value = 160.0
+show_percentage = false

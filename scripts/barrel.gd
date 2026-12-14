@@ -27,6 +27,7 @@ func _break() -> void:
 	if _broken:
 		return
 	_broken = true
+	Sfx.play("barrel_break", global_position, -5.0, 1.0, true)
 
 	# Stop blocking and taking hits immediately.
 	collision.set_deferred("disabled", true)

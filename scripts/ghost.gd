@@ -121,6 +121,7 @@ func _on_hurtbox_hit_taken(_damage: int, direction: Vector2) -> void:
 ## Shakes and flashes a red ghost that was hit by mistake.
 func bump(_direction: Vector2) -> void:
 	flash_white()
+	Sfx.play("hit", global_position, -8.0, 1.25, true)
 	var tween := create_tween()
 	tween.tween_property(sprite, "position:x", 2.0, 0.03)
 	tween.tween_property(sprite, "position:x", -2.0, 0.03)
@@ -213,6 +214,7 @@ func die(_direction := Vector2.ZERO) -> void:
 		return
 
 	is_dead = true
+	Sfx.play("enemy_death", global_position, -6.0, 0.75, true)
 	hurtbox.set_deferred("monitorable", false)
 	hurtbox.set_deferred("monitoring", false)
 	body_collision.set_deferred("disabled", true)

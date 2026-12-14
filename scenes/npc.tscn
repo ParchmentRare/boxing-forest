@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npc.gd" id="1_npc"]
+[ext_resource type="Texture2D" uid="uid://craex0jnaavm" path="res://assets/player/forestperson.png" id="2_sprite"]
+[ext_resource type="Theme" path="res://themes/cozy_ui.tres" id="3_theme"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 10)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 38.0
+
+[node name="Npc" type="StaticBody2D"]
+script = ExtResource("1_npc")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -2)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_sprite")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Prompt" type="PanelContainer" parent="."]
+visible = false
+offset_left = -44.0
+offset_top = -54.0
+offset_right = 44.0
+offset_bottom = -28.0
+texture_filter = 1
+theme = ExtResource("3_theme")
+theme_type_variation = &"CozyTooltip"
+
+[node name="Label" type="Label" parent="Prompt"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_font_sizes/font_size = 12
+text = "[A] TALK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogUI" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Root" type="Control" parent="DialogUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+theme = ExtResource("3_theme")
+
+[node name="Panel" type="PanelContainer" parent="DialogUI/Root"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -156.0
+offset_right = -48.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"CozyDialogue"
+
+[node name="Text" type="VBoxContainer" parent="DialogUI/Root/Panel"]
+theme_override_constants/separation = 4
+
+[node name="Speaker" type="Label" parent="DialogUI/Root/Panel/Text"]
+theme_type_variation = &"CozyTitle"
+theme_override_colors/font_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_font_sizes/font_size = 16
+text = "OLD COACH"
+
+[node name="Message" type="Label" parent="DialogUI/Root/Panel/Text"]
+custom_minimum_size = Vector2(0, 54)
+theme_override_colors/font_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_font_sizes/font_size = 18
+text = "Hey kid, if you wanna be a better boxer you gotta find the elemental boxing drugs around here."
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="DialogUI/Root/Panel/Text"]
+theme_override_colors/font_color = Color(0.541, 0.416, 0.29, 1)
+theme_override_font_sizes/font_size = 14
+text = "[A] CLOSE"
+horizontal_alignment = 2

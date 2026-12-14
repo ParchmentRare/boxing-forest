@@ -8,7 +8,10 @@ var _can_restart := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("game_over_screen")
 	get_tree().paused = true
+	Sfx.set_music_volume(-30.0, 0.2)
+	Sfx.play("game_over", Vector2.ZERO, -6.0)
 
 	await get_tree().create_timer(restart_delay).timeout
 	_can_restart = true
@@ -27,5 +30,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _restart() -> void:
+	remove_from_group("game_over_screen")
 	get_tree().paused = false
+	Sfx.play_music()
 	get_tree().reload_current_scene()

@@ -25,6 +25,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	_collected = true
+	Sfx.play("heart_collect", global_position, -4.0, 1.0, true)
 	if body.has_method("heal"):
 		body.heal(heal_amount)
 	queue_free()

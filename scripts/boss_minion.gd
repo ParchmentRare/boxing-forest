@@ -64,6 +64,7 @@ func _on_hit(_damage: int, direction: Vector2) -> void:
 
 	_knockback = direction * knockback_force
 	flash_white()
+	Sfx.play("hit", global_position, -8.0, 1.15, true)
 
 	var tween := create_tween()
 	tween.tween_property(sprite, "scale", _base_scale * 1.15, 0.05)
@@ -80,6 +81,7 @@ func die() -> void:
 	hurtbox.set_deferred("monitorable", false)
 	body_collision.set_deferred("disabled", true)
 	sprite.stop()
+	Sfx.play("enemy_death", global_position, -7.0, 1.2, true)
 
 	var tween := create_tween().set_parallel(true)
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.3)

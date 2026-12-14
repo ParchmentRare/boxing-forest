@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://xsws1evao1qd"
+path="res://.godot/imported/steel_drums_level_start.wav-f43aeb1d0e99bb9ccd13d7df36be7e8e.sample"
+
+[deps]
+
+source_file="res://assets/sound/Musical Effects/steel_drums_level_start.wav"
+dest_files=["res://.godot/imported/steel_drums_level_start.wav-f43aeb1d0e99bb9ccd13d7df36be7e8e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

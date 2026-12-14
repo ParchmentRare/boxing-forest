@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ynxfbwhnv0cv"]
+
+[ext_resource type="Texture2D" uid="uid://bqeaebf1clpoa" path="res://assets/tilesets/Trees & Bushes/Trees/Tree_21.png" id="1_75jl8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22wkm"]
+size = Vector2(14, 44)
+
+[node name="OrangeTree" type="StaticBody2D" unique_id=1867752670]
+y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1736088912]
+texture = ExtResource("1_75jl8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=343510345]
+position = Vector2(3, 15)
+shape = SubResource("RectangleShape2D_22wkm")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2118886020]
+position = Vector2(3, 15)
+shape = SubResource("RectangleShape2D_22wkm")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1715316803]
+position = Vector2(3, 15)
+shape = SubResource("RectangleShape2D_22wkm")

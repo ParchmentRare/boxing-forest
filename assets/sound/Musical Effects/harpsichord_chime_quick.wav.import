@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ec1mlslj4bok"
+path="res://.godot/imported/harpsichord_chime_quick.wav-6d4092ef1d68d36c5a057711c1e3d156.sample"
+
+[deps]
+
+source_file="res://assets/sound/Musical Effects/harpsichord_chime_quick.wav"
+dest_files=["res://.godot/imported/harpsichord_chime_quick.wav-6d4092ef1d68d36c5a057711c1e3d156.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

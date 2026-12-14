@@ -1,0 +1,123 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/you_win.gd" id="1_win"]
+[ext_resource type="Theme" path="res://themes/cozy_ui.tres" id="2_theme"]
+
+[node name="YouWin" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1_win")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("2_theme")
+
+[node name="Shade" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.055, 0.043, 0.031, 0.86)
+
+[node name="Glow" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.82, 0.42, 0.06)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+
+[node name="Menu" type="VBoxContainer" parent="Root/Center/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Banner" type="PanelContainer" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_type_variation = &"CozyBanner"
+
+[node name="Title" type="Label" parent="Root/Center/Frame/Menu/Banner"]
+layout_mode = 2
+theme_type_variation = &"CozyTitle"
+theme_override_colors/font_color = Color(1, 0.973, 0.91, 1)
+theme_override_colors/font_shadow_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 38
+text = "YOU WIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Center/Frame/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.416, 0.29, 0.204, 1)
+theme_override_font_sizes/font_size = 14
+text = "THE BLUE BOXER HAS FALLEN"
+horizontal_alignment = 1
+
+[node name="Summary" type="PanelContainer" parent="Root/Center/Frame/Menu"]
+layout_mode = 2
+theme_type_variation = &"CozyInset"
+
+[node name="Body" type="VBoxContainer" parent="Root/Center/Frame/Menu/Summary"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Line" type="Label" parent="Root/Center/Frame/Menu/Summary/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.416, 0.29, 1)
+theme_override_font_sizes/font_size = 12
+text = "THE GRAVEKEEPER IS GONE. THE FOREST IS QUIET AGAIN."
+horizontal_alignment = 1
+
+[node name="Line2" type="Label" parent="Root/Center/Frame/Menu/Summary/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_font_sizes/font_size = 12
+text = "YOU OUT-BOXED THEM ALL."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"AccentButton"
+text = "PLAY AGAIN"
+
+[node name="QuitButton" type="Button" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "QUIT"
+
+[node name="Hint" type="Label" parent="Root/Center/Frame/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.416, 0.29, 1)
+theme_override_font_sizes/font_size = 12
+text = "PRESS A / ENTER TO PLAY AGAIN"
+horizontal_alignment = 1

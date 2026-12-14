@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b5a51oh2fm303"
+path="res://.godot/imported/8_bit_level_complete.wav-4e9ba0cb24a4a2a26707559908b635d7.sample"
+
+[deps]
+
+source_file="res://assets/sound/Musical Effects/8_bit_level_complete.wav"
+dest_files=["res://.godot/imported/8_bit_level_complete.wav-4e9ba0cb24a4a2a26707559908b635d7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

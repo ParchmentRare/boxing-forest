@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ice_pickup.gd" id="1_pickup"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/Final_Tileset.png" id="2_texture"]
+[ext_resource type="Theme" path="res://themes/cozy_ui.tres" id="3_theme"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ice"]
+atlas = ExtResource("2_texture")
+region = Rect2(224, 480, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 10.0
+
+[node name="IcePickup" type="Area2D"]
+script = ExtResource("1_pickup")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+self_modulate = Color(0.82, 0.95, 1, 1)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("AtlasTexture_ice")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="Hint" type="PanelContainer" parent="."]
+visible = false
+z_index = 10
+offset_left = -88.0
+offset_top = -56.0
+offset_right = 88.0
+offset_bottom = -12.0
+texture_filter = 1
+theme = ExtResource("3_theme")
+theme_type_variation = &"CozyTooltip"
+
+[node name="Label" type="Label" parent="Hint"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_font_sizes/font_size = 12
+text = "ICE DASH!\nPRESS RIGHT TRIGGER"
+horizontal_alignment = 1
+vertical_alignment = 1

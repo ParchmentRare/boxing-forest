@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dkuy6b2vox0um"]
 
-[ext_resource type="Script" path="res://scripts/boss_minion.gd" id="1_minion"]
-[ext_resource type="Script" path="res://scripts/health_component.gd" id="2_health"]
-[ext_resource type="Script" path="res://scripts/hitbox.gd" id="3_hitbox"]
-[ext_resource type="Script" path="res://scripts/hurtbox.gd" id="4_hurtbox"]
-[ext_resource type="Shader" path="res://scenes/enemy_hit_flash.gdshader" id="5_flash"]
+[ext_resource type="Script" uid="uid://dijnjhdr5urtr" path="res://scripts/boss_minion.gd" id="1_minion"]
+[ext_resource type="Script" uid="uid://h4p824w7k1pf" path="res://scripts/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://djsxd58kerteg" path="res://scripts/hitbox.gd" id="3_hitbox"]
+[ext_resource type="Script" uid="uid://bkh176pcg3ein" path="res://scripts/hurtbox.gd" id="4_hurtbox"]
+[ext_resource type="Shader" uid="uid://h7h0234da7hg" path="res://scenes/enemy_hit_flash.gdshader" id="5_flash"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
 shader = ExtResource("5_flash")
@@ -12,43 +12,42 @@ shader_parameter/flash_amount = 0.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(8, 10)
+size = Vector2(10, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
-size = Vector2(10, 12)
+size = Vector2(8, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
 size = Vector2(12, 14)
 
-[node name="Acolyte" type="CharacterBody2D" node_paths=PackedStringArray("health")]
+[node name="Acolyte" type="CharacterBody2D" unique_id=1738736176]
 script = ExtResource("1_minion")
-health = NodePath("HealthComponent")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=801515390]
 material = SubResource("ShaderMaterial_flash")
 position = Vector2(0, -14)
 scale = Vector2(1.7, 1.7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=714631198]
+position = Vector2(0, -3.5)
 shape = SubResource("RectangleShape2D_body")
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=585171569]
 script = ExtResource("2_health")
 max_health = 10
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=370909620]
 script = ExtResource("3_hitbox")
 damage = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-position = Vector2(0, -2)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1566724637]
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_hit")
 
-[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1072092995 node_paths=PackedStringArray("health")]
 script = ExtResource("4_hurtbox")
 health = NodePath("../HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2024226769]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_hurt")

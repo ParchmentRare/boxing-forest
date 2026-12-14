@@ -48,6 +48,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	_collected = true
+	Sfx.play("fire_pickup", global_position, -4.0, 1.0, true)
 	if body.has_method("enable_fire_power"):
 		body.enable_fire_power()
 	queue_free()

@@ -1,0 +1,96 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_menu"]
+[ext_resource type="Theme" path="res://themes/cozy_ui.tres" id="2_theme"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 90
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("2_theme")
+
+[node name="Background" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.031, 0.024, 0.02, 0.72)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Frame" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Menu" type="VBoxContainer" parent="Root/Center/Frame"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Banner" type="PanelContainer" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"CozyBanner"
+
+[node name="Title" type="Label" parent="Root/Center/Frame/Menu/Banner"]
+layout_mode = 2
+theme_type_variation = &"CozyTitle"
+theme_override_colors/font_color = Color(1, 0.973, 0.91, 1)
+theme_override_colors/font_shadow_color = Color(0.29, 0.196, 0.133, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Root/Center/Frame/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.416, 0.29, 0.204, 1)
+theme_override_font_sizes/font_size = 14
+text = "TAKE A BREATHER"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"AccentButton"
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "RESTART"
+
+[node name="QuitButton" type="Button" parent="Root/Center/Frame/Menu"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "QUIT GAME"
+
+[node name="Hint" type="Label" parent="Root/Center/Frame/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.541, 0.416, 0.29, 1)
+theme_override_font_sizes/font_size = 12
+text = "START / ESC TO RESUME"
+horizontal_alignment = 1
