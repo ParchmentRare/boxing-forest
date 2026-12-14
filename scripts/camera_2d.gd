@@ -11,11 +11,21 @@ var screen_size: Vector2
 var current_screen := Vector2i.ZERO
 var transitioning := false
 
+## Room boundaries come from the project's base resolution, not the live
+## viewport, so a browser resize can never shift the level layout.
+@export var reference_viewport_size := Vector2(1152, 648)
+
 
 func _ready() -> void:
 	if player == null:
 		player = get_tree().get_first_node_in_group("player")
-	screen_size = get_viewport_rect().size / zoom
+	var width := float(ProjectSettings.get_setting(
+		"display/window/size/viewport_width", reference_viewport_size.x
+	))
+	var height := float(ProjectSettings.get_setting(
+		"display/window/size/viewport_height", reference_viewport_size.y
+	))
+	screen_size = Vector2(width, height) / zoom
 	current_screen = screen_of(player.global_position)
 	global_position = screen_origin(current_screen)
 	

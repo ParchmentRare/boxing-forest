@@ -15,18 +15,26 @@ run/main_scene="uid://c1pfm6icwofst"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Sfx="*res://scripts/sfx.gd"
+StartMenu="*res://scenes/start_menu.tscn"
+PauseMenu="*res://scenes/pause_menu.tscn"
+
 [display]
 
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
-
-[gui]
-
-theme/custom_font="res://assets/fonts/Silkscreen-Regular.ttf"
+window/stretch/aspect="keep"
 
 [dotnet]
 
 project/assembly_name="Boxing-Forest"
+
+[gui]
+
+theme/custom_font="res://assets/fonts/Silkscreen-Regular.ttf"
 
 [input]
 
@@ -375,12 +383,6 @@ pause={
 "script": null
 )]
 }
-
-[autoload]
-
-Sfx="*res://scripts/sfx.gd"
-StartMenu="*res://scenes/start_menu.tscn"
-PauseMenu="*res://scenes/pause_menu.tscn"
 
 [layer_names]
 
